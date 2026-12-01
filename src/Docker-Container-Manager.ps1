@@ -48,7 +48,7 @@ param(
 $ErrorActionPreference = 'Stop'
 
 $script:AppName    = 'Docker Container Manager'
-$script:AppVersion = '1.19'
+$script:AppVersion = '1.20'
 $script:RepoUrl    = 'https://github.com/jason4bury/Docker-Container-Manager'
 $script:AppId      = 'jason4bury.Docker-Container-Manager'   # taskbar ID, the same as the shortcut's
 
@@ -5830,6 +5830,9 @@ function Show-Settings {
 # About window
 # ---------------------------------------------------------------------------
 $script:WhatsNew = [ordered]@{
+    '1.20' = @(
+        'Help (The lists at the top) explains the Variables from box next to the compose file.'
+    )
     '1.19' = @(
         'When a group label is added to a service that has no labels yet, labels: now goes straight after container_name: (or at the end of the service when it has none), instead of at the end.'
     )
@@ -7572,7 +7575,9 @@ $script:HelpTopics = [ordered]@{
         '## Compose file',
         'The compose file on this PC that the app reads (the one in bold). Each machine remembers the file you last used with it.',
         'Other compose file... at the end of the list picks a file anywhere on this PC (like the Compose file... button). Right-click any other entry for Remove from list; the file itself is never touched. The file that''s open can''t be removed until you switch to another one.',
-        'With another machine picked, the box reads Send from: that machine runs its own copy of the file, and the file here is the master copy. Send copies it across.'
+        'With another machine picked, the box reads Send from: that machine runs its own copy of the file, and the file here is the master copy. Send copies it across.',
+        '## Variables from',
+        'The box next to the compose file says where its ${...} variables come from, such as .env, .env on NAS, or Env_Windows (master folder). Click it to open that file, as the .env button does.'
     )
     'Groups and labels' = @(
         'Groups come from labels in the compose file, so they travel with the file:',

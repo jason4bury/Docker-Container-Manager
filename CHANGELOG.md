@@ -6,6 +6,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.20] - 2026-12-01
+### Changed
+- **Help** (The lists at the top) explains the **Variables from** box next to the compose file: where the
+  variables come from, and that clicking it opens that file.
+- About > What's new describes it.
+
 ## [1.19] - 2026-11-23
 
 ### Changed
