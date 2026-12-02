@@ -6,6 +6,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.21] - 2026-12-02
+### Changed
+- **About > What's new** keeps just the latest three versions instead of every one since v1.00. An **Older
+  versions: full changelog on GitHub** link under the list opens this file.
+- Help and README say so.
+
 ## [1.20] - 2026-12-01
 ### Changed
 - **Help** (The lists at the top) explains the **Variables from** box next to the compose file: where the

@@ -1,4 +1,4 @@
-﻿<#
+<#
 .SYNOPSIS
     Docker Container Manager - a PowerShell/WPF window for running and organising
     the containers in a Docker Compose file.
@@ -33,7 +33,7 @@
     Opens that compose file.
 
 .NOTES
-    Version:   1.19 (keep in step with CHANGELOG.md)
+    Version:   1.21 (keep in step with CHANGELOG.md)
     Author:    Jason Rhodes
     Licence:   MIT - see LICENSE
     Settings:  %APPDATA%\Docker Container Manager\settings.json
@@ -48,7 +48,7 @@ param(
 $ErrorActionPreference = 'Stop'
 
 $script:AppName    = 'Docker Container Manager'
-$script:AppVersion = '1.20'
+$script:AppVersion = '1.21'
 $script:RepoUrl    = 'https://github.com/jason4bury/Docker-Container-Manager'
 $script:AppId      = 'jason4bury.Docker-Container-Manager'   # taskbar ID, the same as the shortcut's
 
@@ -5829,112 +5829,17 @@ function Show-Settings {
 # ---------------------------------------------------------------------------
 # About window
 # ---------------------------------------------------------------------------
+# Only the newest few versions; older ones are in the full CHANGELOG on GitHub
+# (the "Older versions" link under the list).
 $script:WhatsNew = [ordered]@{
+    '1.21' = @(
+        'About > What''s new keeps just the latest three versions. Older versions link to the full changelog on GitHub.'
+    )
     '1.20' = @(
         'Help (The lists at the top) explains the Variables from box next to the compose file.'
     )
     '1.19' = @(
         'When a group label is added to a service that has no labels yet, labels: now goes straight after container_name: (or at the end of the service when it has none), instead of at the end.'
-    )
-    '1.18' = @(
-        'The example address in the SSH tip (an IP address is often more reliable than a name) is now a made-up one.'
-    )
-    '1.17' = @(
-        'Help describes the v1.15 and v1.16 changes: Copy buttons in SSH key help, the "can''t reach" message when a machine doesn''t answer, the Master folder window, and why the open compose file can''t be removed from the list.'
-    )
-    '1.16' = @(
-        'Message boxes (questions, warnings and notices) now use the app''s own light or dark look instead of the grey Windows box, and their text can be selected and copied.',
-        'Compose file list: right-clicking the file that''s open now shows a greyed-out Remove from list that says to switch to another file first, and right-clicking the closed box says to open the list and right-click a file. Before, both did nothing.'
-    )
-    '1.15' = @(
-        'SSH key help: the two setup commands (make a key, copy it to the machine) are in boxes you can select, and each has a Copy button.',
-        'When a machine doesn''t answer in time, the banner says so in plain English (check it''s switched on, connected and that its SSH login is right) instead of showing the docker command. The command still goes to the Activity log.',
-        '.env in a master folder opens a Master folder window in the app''s own look: each Env_ template is listed with the machines that use it and an Edit button, plus Open folder.'
-    )
-    '1.14' = @(
-        'Master folders: a compose folder that keeps Env_ templates and no .env (the one you copy to each machine) no longer gets a "no .env yet" warning, a Create .env button or an offer to make an empty .env, and Configure never makes a .env there. On This PC its variables are read from Env_Windows, so the compose file loads.',
-        'Check compose file in a master folder checks the variables against each Env_ template, and warns about one a template doesn''t set.',
-        'Machines that keep their own .env: Configure shows that machine''s .env values (from its last check) instead of this PC''s, read only, because this PC''s .env is never sent there. The .env button says so before opening this PC''s .env.'
-    )
-    '1.13' = @(
-        'Missing .env values: before reading another machine''s compose file, the app checks that machine''s .env for every ${NAME} the compose file uses, lists any that are missing and lets you add a value for that machine. Only new lines are added; the rest of its .env is left alone and this PC''s .env is never sent.'
-    )
-    '1.12' = @(
-        'No exe any more: antivirus programs kept flagging the PS2EXE exe as a trojan by mistake. The release is now the script itself, with Docker Container Manager.cmd, which makes a shortcut here and in the Start menu and starts the app with no console window.',
-        'The taskbar button has the app''s own icon, and pinning it pins Docker Container Manager (not PowerShell).',
-        'The built-in My groups list ships beside the script as my-groups.txt.'
-    )
-    '1.11' = @(
-        'Help and README updated for the newer features: the compose file list, Disk clean-up buttons, My groups, the editor Check and the About sections.'
-    )
-    '1.10' = @(
-        'My groups: your own list of which group each container goes in, kept on this PC and ready from the start (the built-in list, or the first compose file loaded). Group automatically uses it first and only guesses the rest (the From column says which), and can add what you save to it.',
-        'My groups window (from Group automatically or Settings): sort, filter, add, change and remove rows, fill it from the current compose file''s labels, reset it to the built-in list, open it in your editor. A backup is kept on each save.'
-    )
-    '1.09' = @(
-        'Compose file list: Other compose file... at the end picks a file anywhere on this PC, and right-click an entry for Remove from list (the file itself is never touched).',
-        'Settings: Check also finds VS Code and Notepad++ wherever Windows says they''re installed (not only the usual folders), and Choose another editor... under the result lets you pick any program.',
-        'Group automatically: Save groups shows a Saving groups box with each step as it happens (adding the labels, checking a test copy, the backup, writing and checking the file, reloading). If a step fails it says why, and the compose file is left as it was.'
-    )
-    '1.08' = @(
-        'Disk usage: smaller clean-up buttons sit in each card next to the space they free, off when there''s nothing to free. Volumes (which deletes data) is red, and each tooltip says exactly what it runs.',
-        'Settings: a Check button beside the editor says whether the program is there. If it isn''t, it offers Visual Studio Code, Notepad++ or Notepad, and Use fills the box (saved when you press Save).',
-        'About: split into sections (About, What''s new, This PC, Keyboard shortcuts) that open and close with a click. What''s new has a section for each version, with only the newest open.',
-        'About: the window is never taller than the screen. The middle part scrolls, while the header and the Close button stay in view.'
-    )
-    '1.07' = @(
-        'Export: the Light / dark switch is bigger and sits in the blue header at the top of the page, so it''s easy to find.'
-    )
-    '1.06' = @(
-        'Source page: right-click a container (or press Source) to open its project page on GitHub, GitLab or Docker Hub. Your own list of links (Edit source links) is kept on this PC.',
-        'Export: saves the list as one web page (HTML) to keep, print or send, with icons, states, web pages and source pages. It uses the app''s light or dark theme, with a switch at the top of the page.',
-        'Help (F1): a guide to every part of the app, with the text you can select and copy.'
-    )
-    '1.05' = @(
-        'Group automatically: suggests a group for each container without one, from its image name. You check and change the list before anything is saved, and the compose file is backed up first.',
-        'Portainer button: opens Portainer on the chosen machine, starts it when it''s stopped, or installs it (shows the docker run line and asks first). Right-click it to update Portainer or change its data folder.',
-        'Each machine has a Portainer data folder in the Machines window. Portainer Business asks for its licence key in its own page; the app never stores it.',
-        'The Stop group question names the group again.',
-        'When the progress window is hidden (or turned off), a box in the corner of the screen says when Docker has finished, and what went wrong if it failed. It can be turned off in Settings.'
-    )
-    '1.04' = @(
-        'Settings: the Show app icons option and the editor path are no longer cut off.',
-        'Each machine remembers its own compose file, so picking a machine also picks the file you use with it.',
-        'With another machine picked, the compose file box reads "Send from:", because that machine runs its own copy of the file.',
-        'Captions above the machine and compose file lists say what each one is for.',
-        'The selected container''s row is highlighted more strongly, as well as the line at its start.',
-        'The project name and service count have their own line under the compose file path, so they are no longer cut off.',
-        'Row highlights now show in every list (they were hidden by a list setting).',
-        'The Send button sits right next to the compose file it sends.',
-        'The Note column is wider, so notes such as "Changed: recreate to apply" show in full.',
-        'The Image column has more room, and hovering over an image shows its full name.'
-    )
-    '1.03' = @(
-        'A progress window shows what Docker is doing while containers start, stop or update (can be turned off in Settings).',
-        'Machines: manage Docker on other machines (a Linux laptop, a VM, a Synology NAS) over SSH from the list at the top.',
-        'Send to machine: copies the compose file and that machine''s Env_ file (as .env) across, keeping a backup of the old ones there.',
-        'Web pages, shells and logs open on the chosen machine; Configure saves to that machine''s Env_ file.'
-    )
-    '1.02' = @(
-        'Dark mode (follows Windows, or pick Light or Dark in Settings).',
-        'Card view: switch between the list and cards with the Cards button or Ctrl+T.',
-        'App icons for containers, and a colour for each group (home.icon and home.color labels to choose your own).',
-        'Check for updates: shows which containers have a newer image, without downloading anything.',
-        'Disk usage window with clean-up of old images and the build cache.',
-        'Tidy spacing in the Check window: re-indents the compose file, saved only if Docker reads it the same.'
-    )
-    '1.01' = @(
-        'Configure window for each container: change environment variables, API keys and passwords (kept in .env), move values from the compose file to .env, add new variables.',
-        'Open a container''s host folders, a shell inside it, its web page and logs from the Configure window.'
-    )
-    '1.00' = @(
-        'Lists every service in your compose file with live status, web page, image and uptime.',
-        'Groups from a label in the compose file (home.group), with Start, Stop and Update for a whole group.',
-        'Start, stop, restart, update and recreate one container or a selection.',
-        'Spots new, removed and changed services whenever the compose file or .env is saved.',
-        'Logs window with follow, search, copy and save.',
-        'Check compose file: spacing, ${...} variables, port clashes, names and more.',
-        'Tray icon with quick start and stop for each group.'
     )
 }
 
@@ -6026,7 +5931,11 @@ $aboutXaml = @'
                 <TextBlock Text="Run and organise the containers in a Docker Compose file." TextWrapping="Wrap" FontSize="13"/>
             </Expander>
             <Expander x:Name="SecNew" Header="What's new" IsExpanded="True" Style="{StaticResource AboutSection}">
-                <StackPanel x:Name="AboutNew" Margin="-6,0,0,0"/>
+                <StackPanel Margin="-6,0,0,0">
+                    <StackPanel x:Name="AboutNew"/>
+                    <Button x:Name="AboutOlder" Content="Older versions: full changelog on GitHub" Style="{StaticResource LinkBtn}"
+                            HorizontalAlignment="Left" Margin="6,4,0,2" FontSize="12"/>
+                </StackPanel>
             </Expander>
             <Expander x:Name="SecPc" Header="This PC" Style="{StaticResource AboutSection}">
                 <StackPanel>
@@ -6065,6 +5974,9 @@ function Show-About {
     $repo = $w.FindName('AboutRepo')
     $repo.Content = $script:RepoUrl
     $repo.Add_Click({ Open-Url $script:RepoUrl })
+    $older = $w.FindName('AboutOlder')
+    $older.ToolTip = "$script:RepoUrl/blob/main/CHANGELOG.md"
+    $older.Add_Click({ Open-Url "$script:RepoUrl/blob/main/CHANGELOG.md" })
     $w.FindName('AboutClose').Add_Click({ [Windows.Window]::GetWindow($this).Close() })
     # What's new: a fold-away section for each version, newest first and the only one open.
     $panel = $w.FindName('AboutNew')
@@ -7697,7 +7609,7 @@ $script:HelpTopics = [ordered]@{
         '- Settings (settings.json), your source links (source-links.txt), My groups (my-groups.txt, with my-groups.bak.txt from the save before) and backups of the compose file and .env (Backups) are in %APPDATA%\Docker Container Manager.',
         '- Downloaded icons are in %LOCALAPPDATA%\Docker Container Manager\Icons.',
         '- Edit source links... and My groups... are links in Settings too.',
-        '- About (in the header) shows the version, what''s new in each version in sections that open and close (the newest open), this PC''s Docker and Compose versions, and the keys.',
+        '- About (in the header) shows the version, what''s new in the latest three versions in sections that open and close (the newest open) with a link to the full changelog for older ones, this PC''s Docker and Compose versions, and the keys.',
         'Nothing is installed: delete that folder to start again.'
     )
 }

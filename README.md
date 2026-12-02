@@ -37,7 +37,7 @@ A PowerShell/WPF front end for `docker compose`, made for compose files with doz
 - **My groups**: your own list of which group each container goes in, kept on your PC and ready from the start, so a new compose file gets the groups you always use.
 - **Export**: saves the list as one web page (HTML) to keep, print or send, in light or dark with a switch at the top.
 - **Help** (F1): a guide to every part of the app inside it.
-- **About**: the version, what's new in each version (in sections that open and close), this PC's Docker and Compose versions and the keys.
+- **About**: the version, what's new in the latest three versions (in sections that open and close, with a link to this changelog for older ones), this PC's Docker and Compose versions and the keys.
 - **Portainer**: one button opens Portainer on the chosen machine, starts it when it's stopped, or installs it after showing the `docker run` line.
 - **Other machines**: manage the same compose file on a Linux laptop, a VM or a Synology NAS over SSH, from the machine list at the top. **Send** copies the compose file and that machine's `Env_` file (as `.env`) across, and the app warns when a machine's `.env` is missing a variable its compose file uses, so you can add a value just for that machine.
 - Only changes the compose file or `.env` when you save in a Configure window, tidy the spacing or save groups, and backs both up first. Nothing is installed; settings are in `%APPDATA%`. There is no exe: it runs as a PowerShell script from a shortcut.
