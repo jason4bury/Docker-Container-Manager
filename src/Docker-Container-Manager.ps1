@@ -33,7 +33,7 @@
     Opens that compose file.
 
 .NOTES
-    Version:   1.21 (keep in step with CHANGELOG.md)
+    Version:   1.22 (keep in step with CHANGELOG.md)
     Author:    Jason Rhodes
     Licence:   MIT - see LICENSE
     Settings:  %APPDATA%\Docker Container Manager\settings.json
@@ -48,7 +48,7 @@ param(
 $ErrorActionPreference = 'Stop'
 
 $script:AppName    = 'Docker Container Manager'
-$script:AppVersion = '1.21'
+$script:AppVersion = '1.22'
 $script:RepoUrl    = 'https://github.com/jason4bury/Docker-Container-Manager'
 $script:AppId      = 'jason4bury.Docker-Container-Manager'   # taskbar ID, the same as the shortcut's
 
@@ -1336,17 +1336,20 @@ $mainXaml = @'
                 <!-- Search and selection actions -->
                 <Grid Margin="0,0,0,8">
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="220"/>
+                        <ColumnDefinition Width="Auto"/>
                         <ColumnDefinition Width="Auto"/>
                         <ColumnDefinition Width="*"/>
                     </Grid.ColumnDefinitions>
-                    <Grid>
+                    <StackPanel Orientation="Horizontal">
+                    <Grid Width="220">
                         <TextBox x:Name="TxtSearch" Style="{DynamicResource Field}" Padding="26,4,6,4" ToolTip="Search by name, image, group or port (Ctrl+F)"/>
                         <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE721;" Foreground="{DynamicResource SoftInk}" Margin="8,0,0,0"
                                    VerticalAlignment="Center" IsHitTestVisible="False"/>
                         <TextBlock x:Name="SearchHint" Text="Search" Foreground="{DynamicResource Off}" Margin="27,0,0,0"
                                    VerticalAlignment="Center" IsHitTestVisible="False"/>
                     </Grid>
+                    <Button x:Name="BtnClearSearch" Content="Clear" Style="{DynamicResource Btn}" Margin="6,0,0,0" IsEnabled="False" ToolTip="Empty the search box (Esc)"/>
+                    </StackPanel>
                     <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="6,0,0,0">
                         <ComboBox x:Name="CmbState" Width="150" VerticalContentAlignment="Center" ToolTip="Show only containers in this state"/>
                         <Button x:Name="BtnView" Style="{DynamicResource Btn}" Margin="6,0,0,0" ToolTip="Switch between the list and cards (Ctrl+T)"/>
@@ -1732,7 +1735,7 @@ $window = New-XamlObject $mainXaml
 $ui = @{}
 foreach ($name in 'ImgLogo', 'HeaderTitle', 'HeaderButtons', 'TxtSubtitle', 'TxtProject', 'CmbMachine', 'BtnSend', 'BdEnvFile', 'TxtEnvFile', 'CmbRecent', 'PnlRecent', 'TxtRecentCaption', 'BtnBrowse', 'BtnEditCompose', 'BtnEditEnv', 'BtnCheck', 'BtnDisk', 'BtnFolder', 'BtnSettings', 'BtnHelp', 'BtnAbout',
     'Banner', 'BannerGlyph', 'BannerText', 'BannerAction', 'BannerRetry',
-    'LstGroups', 'TxtSearch', 'SearchHint', 'CmbState', 'BtnView', 'BtnPortainer', 'BtnStart', 'BtnStop', 'BtnRestart', 'BtnUpdate', 'BtnConfigure', 'BtnLogs', 'BtnSource', 'BtnOpen',
+    'LstGroups', 'TxtSearch', 'BtnClearSearch', 'SearchHint', 'CmbState', 'BtnView', 'BtnPortainer', 'BtnStart', 'BtnStop', 'BtnRestart', 'BtnUpdate', 'BtnConfigure', 'BtnLogs', 'BtnSource', 'BtnOpen',
     'TxtGroupName', 'TxtGroupInfo', 'BtnAutoGroup', 'BtnApply', 'BtnGroupStart', 'BtnGroupStop', 'BtnGroupUpdate', 'BtnRemoveOrphans', 'BtnCheckUpdates', 'BtnExport', 'BtnRefresh',
     'Grid', 'Cards', 'TxtEmpty', 'RowMenu', 'MnuStart', 'MnuStop', 'MnuRestart', 'MnuUpdate', 'MnuRecreate', 'MnuConfigure', 'MnuLogs', 'MnuOpen', 'MnuSource', 'MnuCopy', 'MnuSourceList', 'MnuRemove',
     'LogRow', 'LogSplitter', 'LogPane', 'BtnLogCopy', 'BtnLogClear', 'TxtLog', 'TxtStatus', 'PrgBusy', 'TxtBusy', 'BtnCancel', 'ChkActivity') {
@@ -5387,11 +5390,14 @@ $logsXaml = @'
                 <CheckBox x:Name="ChkTimes" Content="Timestamps" VerticalAlignment="Center" Margin="0,0,12,0"/>
                 <CheckBox x:Name="ChkWrap" Content="Wrap" VerticalAlignment="Center" Margin="0,0,12,0"/>
             </StackPanel>
-            <Grid Grid.Column="1" MaxWidth="320" HorizontalAlignment="Left">
-                <TextBox x:Name="TxtFind" Style="{StaticResource Field}" Padding="26,4,6,4" ToolTip="Show only lines containing this text (Ctrl+F)"/>
-                <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE721;" Foreground="{StaticResource SoftInk}" Margin="8,0,0,0"
-                           VerticalAlignment="Center" IsHitTestVisible="False"/>
-            </Grid>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Left">
+                <Grid Width="260">
+                    <TextBox x:Name="TxtFind" Style="{StaticResource Field}" Padding="26,4,6,4" ToolTip="Show only lines containing this text (Ctrl+F)"/>
+                    <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE721;" Foreground="{StaticResource SoftInk}" Margin="8,0,0,0"
+                               VerticalAlignment="Center" IsHitTestVisible="False"/>
+                </Grid>
+                <Button x:Name="BtnClearFind" Content="Clear" Style="{StaticResource Btn}" Margin="6,0,6,0" IsEnabled="False" ToolTip="Empty the find box (back to every line)"/>
+            </StackPanel>
             <StackPanel Grid.Column="2" Orientation="Horizontal">
                 <Button x:Name="BtnReload" Content="Reload" Tag="&#xE72C;" Style="{StaticResource Btn}"/>
                 <Button x:Name="BtnCopy" Content="Copy" Tag="&#xE8C8;" Style="{StaticResource Btn}"/>
@@ -5435,7 +5441,8 @@ function Show-Logs([Dcm.Row]$Row) {
     $state.Follow.Add_Click($restart)
     $state.Times.Add_Click($restart)
     $state.Wrap.Add_Click({ $s = $this.DataContext; $s.Text.TextWrapping = if ($s.Wrap.IsChecked) { 'Wrap' } else { 'NoWrap' } })
-    $state.FindBox.Add_TextChanged({ $s = $this.DataContext; $s.Find = $s.FindBox.Text.Trim(); Show-LogLines $s })
+    $state.FindBox.Add_TextChanged({ $s = $this.DataContext; $s.Find = $s.FindBox.Text.Trim(); $s.Window.FindName('BtnClearFind').IsEnabled = [bool]$s.FindBox.Text; Show-LogLines $s })
+    $w.FindName('BtnClearFind').Add_Click({ $s = $this.DataContext; $s.FindBox.Text = ''; [void]$s.FindBox.Focus() })
     $w.FindName('BtnReload').Add_Click($restart)
     $w.FindName('BtnCopy').Add_Click({ $s = $this.DataContext; if ($s.Text.Text) { [Windows.Clipboard]::SetText($s.Text.Text) } })
     $w.FindName('BtnSave').Add_Click({
@@ -5832,14 +5839,14 @@ function Show-Settings {
 # Only the newest few versions; older ones are in the full CHANGELOG on GitHub
 # (the "Older versions" link under the list).
 $script:WhatsNew = [ordered]@{
+    '1.22' = @(
+        'Clear buttons beside the main Search box, the find box in the Logs window and the Filter box in My groups.'
+    )
     '1.21' = @(
         'About > What''s new keeps just the latest three versions. Older versions link to the full changelog on GitHub.'
     )
     '1.20' = @(
         'Help (The lists at the top) explains the Variables from box next to the compose file.'
-    )
-    '1.19' = @(
-        'When a group label is added to a service that has no labels yet, labels: now goes straight after container_name: (or at the end of the service when it has none), instead of at the end.'
     )
 }
 
@@ -6901,10 +6908,11 @@ $myGroupsXaml = @'
                        Text="The group you use for each container. Group automatically uses this list first, then guesses from the image name. Double-click a cell (or press F2) to change it."/>
         </StackPanel>
         <Grid DockPanel.Dock="Top" Margin="0,0,0,8">
-            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-            <TextBox x:Name="TxtMgFilter" Style="{StaticResource Field}" ToolTip="Show only containers or groups containing this text" Margin="0,0,10,0"/>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <TextBox x:Name="TxtMgFilter" Style="{StaticResource Field}" ToolTip="Show only containers or groups containing this text"/>
             <TextBlock x:Name="TxtMgFilterHint" Text="Filter" Foreground="{StaticResource SoftInk}" IsHitTestVisible="False" VerticalAlignment="Center" Margin="9,0,0,0"/>
-            <StackPanel Grid.Column="1" Orientation="Horizontal">
+            <Button x:Name="BtnMgClearFilter" Grid.Column="1" Content="Clear" Style="{StaticResource Btn}" Margin="6,0,10,0" IsEnabled="False" ToolTip="Empty the filter box (back to the whole list)"/>
+            <StackPanel Grid.Column="2" Orientation="Horizontal">
                 <Button x:Name="BtnMgAdd" Content="Add" Tag="&#xE710;" Style="{StaticResource Btn}" ToolTip="Add a row for a container"/>
                 <Button x:Name="BtnMgRemove" Content="Remove" Tag="&#xE74D;" Style="{StaticResource Btn}" ToolTip="Remove the selected rows from the list (Delete)"/>
                 <Button x:Name="BtnMgUpdate" Content="Update from current compose file" Tag="&#xE72C;" Style="{StaticResource Btn}" Margin="0"
@@ -7079,10 +7087,12 @@ function Show-MyGroups($Owner) {
     $g.Filter.Add_TextChanged({
             $s = $script:MyGroupsForm
             $s.Hint.Visibility = if ($s.Filter.Text) { 'Collapsed' } else { 'Visible' }
+            $s.Window.FindName('BtnMgClearFilter').IsEnabled = [bool]$s.Filter.Text
             [void]$s.Grid.CommitEdit(); [void]$s.Grid.CommitEdit()
             $s.View.Refresh()
             Update-MyGroupsNote
         })
+    $w.FindName('BtnMgClearFilter').Add_Click({ $s = $script:MyGroupsForm; $s.Filter.Text = ''; [void]$s.Filter.Focus() })
     $g.Grid.Add_CellEditEnding({ param($s, $e) if ($e.EditAction -eq 'Commit') { Set-MyGroupsDirty } })
     $g.Grid.Add_PreviewKeyDown({
             param($s, $e)
@@ -7504,7 +7514,7 @@ $script:HelpTopics = [ordered]@{
         'Each container shows a dot for its state, its name and icon, the state, how long it''s been up or down, its web page, its image and a note when something needs doing (for example Changed, or a newer image).',
         '- Cards (or Ctrl+T) switches between the list and cards; each card has start, stop, configure and logs buttons.',
         '- The box next to Search shows only running, stopped, problem, changed or updatable containers.',
-        '- Search finds containers by name, image, group or port.',
+        '- Search finds containers by name, image, group or port. Clear (or Esc) empties it.',
         '- Groups on the left show how many are running, with a red dot when something in the group needs a look.',
         'The list is checked again every few seconds, and whenever the compose file or .env is saved.'
     )
@@ -7519,7 +7529,7 @@ $script:HelpTopics = [ordered]@{
     'Logs' = @(
         'Logs (Ctrl+L) opens a window with the selected container''s log. Several can be open at once.',
         '- Follow keeps showing new lines as they come.',
-        '- Search, copy and save the log from the window.'
+        '- Search, copy and save the log from the window. Clear empties the find box.'
     )
     'Starting, stopping and updating' = @(
         '- Start creates the containers if needed and starts them (docker compose up -d).',
@@ -7567,7 +7577,7 @@ $script:HelpTopics = [ordered]@{
         'When some containers have no group, the bar above the list shows Group automatically. It suggests a group for each one from its image name, reusing the groups already in your file.',
         '- Change any group, type a new one, or clear it to leave that container ungrouped.',
         '- Save groups adds one label line to each of them (after a backup) and changes nothing else. A service with no labels yet gets labels: straight after its container_name:. A Saving groups box shows each step; if one fails, the file is left as it was.',
-        '- My groups (in Group automatically and Settings) is your own list of which group each container goes in, kept on this PC as my-groups.txt. Group automatically uses it first and only guesses the rest; the From column says which. Update from current compose file fills it from the labels you already have.',
+        '- My groups (in Group automatically and Settings) is your own list of which group each container goes in, kept on this PC as my-groups.txt. Group automatically uses it first and only guesses the rest; the From column says which. Update from current compose file fills it from the labels you already have. The Filter box shows only the containers or groups containing what you type; Clear empties it.',
         '- The list is ready from the start: the app makes it from the built-in list (or, without one, from the first compose file it loads). Reset to built-in list in the My groups window goes back to it, after asking and a backup. Also add the new groups to My groups (in Group automatically) adds what you save.',
         '- The containers then show Changed until you press Apply changes. On another machine, press Send first.'
     )
@@ -7879,8 +7889,10 @@ $ui.CmbState.Add_SelectionChanged({ $script:StateFilter = [string]$ui.CmbState.S
 $ui.TxtSearch.Add_TextChanged({
         $script:SearchText = $ui.TxtSearch.Text.Trim()
         $ui.SearchHint.Visibility = if ($ui.TxtSearch.Text) { 'Collapsed' } else { 'Visible' }
+        $ui.BtnClearSearch.IsEnabled = [bool]$ui.TxtSearch.Text
         Update-View -Refilter
     })
+$ui.BtnClearSearch.Add_Click({ $ui.TxtSearch.Text = ''; [void]$ui.TxtSearch.Focus() })
 # Handlers that run inside the grid's own mouse and selection handling must not
 # throw: an error there can leave the grid ignoring clicks.
 $ui.Grid.Add_SelectionChanged({ try { Write-Trace "grid selection: $($ui.Grid.SelectedItems.Count) selected"; Update-SelectionButtons } catch { Write-Activity "Internal error (selection): $($_.Exception.Message)" } })

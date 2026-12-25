@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.22] - 2026-12-25
+### Added
+- **Clear** buttons beside the main Search box (Esc still works too), the find box in the Logs window and the Filter box in My groups.
+- The Logs window's find box is a fixed width, so its Clear button stays put as you type.
+
 ## [1.21] - 2026-12-02
 ### Changed
 - **About > What's new** keeps just the latest three versions instead of every one since v1.00. An **Older
