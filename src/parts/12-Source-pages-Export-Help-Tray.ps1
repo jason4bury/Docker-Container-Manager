@@ -1,4 +1,4 @@
-# ---------------------------------------------------------------------------
+﻿# ---------------------------------------------------------------------------
 # Source pages: a container's project page (GitHub, GitLab, Docker Hub).
 # Found from, in order: a <prefix>.source label, your own list (a text file in
 # the settings folder, kept on this PC only), the image's own

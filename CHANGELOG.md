@@ -6,6 +6,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.24] - 2026-12-26
+### Fixed
+- The small dots that separate bits of text (in the project line, the status bar, the compose check, Configure,
+  the Logs window, About and the machine notes) showed as `Â·` in Windows PowerShell 5.1, which the shortcut uses.
+  The script files are now saved as UTF-8 with a BOM, so Windows PowerShell reads them correctly.
+
 ## [1.23] - 2026-12-26
 ### Changed
 - The script is split into 14 parts in `src\parts` (a `parts` folder beside the script in the release), so it's

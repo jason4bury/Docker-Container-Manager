@@ -1,4 +1,4 @@
-# ---------------------------------------------------------------------------
+﻿# ---------------------------------------------------------------------------
 # Actions. Each job is a list of docker commands run one after another; jobs
 # queue up and run one at a time, with their output in the activity log.
 # ---------------------------------------------------------------------------

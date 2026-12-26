@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     Docker Container Manager - a PowerShell/WPF window for running and organising
     the containers in a Docker Compose file.
@@ -33,7 +33,7 @@
     Opens that compose file.
 
 .NOTES
-    Version:   1.23 (keep in step with CHANGELOG.md)
+    Version:   1.24 (keep in step with CHANGELOG.md)
     Author:    Jason Rhodes
     Licence:   MIT - see LICENSE
     Settings:  %APPDATA%\Docker Container Manager\settings.json
@@ -48,7 +48,7 @@ param(
 $ErrorActionPreference = 'Stop'
 
 $script:AppName    = 'Docker Container Manager'
-$script:AppVersion = '1.23'
+$script:AppVersion = '1.24'
 $script:RepoUrl    = 'https://github.com/jason4bury/Docker-Container-Manager'
 $script:AppId      = 'jason4bury.Docker-Container-Manager'   # taskbar ID, the same as the shortcut's
 

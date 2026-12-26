@@ -1,4 +1,4 @@
-# ---------------------------------------------------------------------------
+﻿# ---------------------------------------------------------------------------
 # Helper classes (C# 5, so they compile with the .NET Framework compiler that
 # Windows PowerShell 5.1 uses):
 #   Dcm.Runner     - runs docker.exe without a window, reading its output on

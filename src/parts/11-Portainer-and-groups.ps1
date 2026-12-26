@@ -1,4 +1,4 @@
-# ---------------------------------------------------------------------------
+﻿# ---------------------------------------------------------------------------
 # Portainer: one button opens Portainer on the chosen machine, starts it when
 # it's stopped, or installs it (after showing the docker run line). Portainer
 # Business asks for its licence key in its own web page and keeps it in its

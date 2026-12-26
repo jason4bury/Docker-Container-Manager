@@ -1,4 +1,4 @@
-# ---------------------------------------------------------------------------
+﻿# ---------------------------------------------------------------------------
 # App icons. Found from the image name (lscr.io/linuxserver/sonarr -> sonarr) or
 # a home.icon label (a name, a web address or a picture file), downloaded once
 # from the dashboard-icons project and kept in %LOCALAPPDATA%. Containers

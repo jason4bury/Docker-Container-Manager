@@ -1,4 +1,4 @@
-# ---------------------------------------------------------------------------
+﻿# ---------------------------------------------------------------------------
 # Logs window (one per container; several can be open)
 # ---------------------------------------------------------------------------
 $logsXaml = @'
@@ -471,14 +471,14 @@ function Show-Settings {
 # Only the newest few versions; older ones are in the full CHANGELOG on GitHub
 # (the "Older versions" link under the list).
 $script:WhatsNew = [ordered]@{
+    '1.24' = @(
+        'The small dots between bits of text (for example "Project ... · 12 services") show properly again instead of odd letters.'
+    )
     '1.23' = @(
         'If something goes wrong in the background (a file it can''t read, the clipboard busy), the Activity log now says so instead of staying quiet.'
     )
     '1.22' = @(
         'Clear buttons beside the main Search box, the find box in the Logs window and the Filter box in My groups.'
-    )
-    '1.21' = @(
-        'About > What''s new keeps just the latest three versions. Older versions link to the full changelog on GitHub.'
     )
 }
 

@@ -1,4 +1,4 @@
-# ---------------------------------------------------------------------------
+﻿# ---------------------------------------------------------------------------
 # Settings (%APPDATA%\Docker Container Manager\settings.json)
 # ---------------------------------------------------------------------------
 $script:SettingsDir  = Join-Path ([Environment]::GetFolderPath('ApplicationData')) $script:AppName
