@@ -24,7 +24,7 @@ if ($icoBytes) {
 # The Activity log's height, as last left by the splitter (kept within sensible bounds).
 function Get-LogHeight {
     $h = 221
-    try { $h = [int]$script:Settings.LogHeight } catch { $h = 221 }
+    try { $h = [int]$script:Settings.LogHeight } catch { $h = 221 }   # not a number in settings: use the usual height
     [Math]::Min(900, [Math]::Max(60, $h))
 }
 

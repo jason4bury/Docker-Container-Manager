@@ -374,7 +374,7 @@ function Import-ComposeConfig($Config, [hashtable]$Hashes) {
 }
 
 function Test-Colour([string]$Text) {
-    try { [void][Windows.Media.ColorConverter]::ConvertFromString($Text); return $true } catch { return $false }
+    try { [void][Windows.Media.ColorConverter]::ConvertFromString($Text); return $true } catch { return $false }   # a test: not a colour is the answer, not an error
 }
 
 # ---------------------------------------------------------------------------

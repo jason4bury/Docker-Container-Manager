@@ -162,7 +162,7 @@ function Get-IconDataUri([Dcm.Row]$Row) {
         if ($f.Length -gt 300kb) { return '' }
         $type = switch -Regex ($f.Extension.ToLowerInvariant()) { '\.jpe?g' { 'image/jpeg' } '\.gif' { 'image/gif' } '\.ico' { 'image/x-icon' } '\.bmp' { 'image/bmp' } default { 'image/png' } }
         return "data:$type;base64," + [Convert]::ToBase64String([IO.File]::ReadAllBytes($p))
-    } catch { return '' }
+    } catch { return '' }   # best effort: the page just shows no icon for this one
 }
 
 function New-ExportHtml([object[]]$Rows, [string]$Scope) {

@@ -295,6 +295,7 @@ function Set-FinishedPosition {
         $m = if ($src) { $src.CompositionTarget.TransformFromDevice } else { [Windows.Media.Matrix]::Identity }
         $br = $m.Transform((New-Object Windows.Point($area.Right, $area.Bottom)))
     } catch {
+        # Expected before the main window has a handle: use the main screen's work area instead.
         $wa = [Windows.SystemParameters]::WorkArea
         $br = New-Object Windows.Point($wa.Right, $wa.Bottom)
     }

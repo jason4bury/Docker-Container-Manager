@@ -70,7 +70,7 @@ namespace Dcm {
                     try {
                         using (System.IO.FileStream fs = System.IO.File.OpenRead(path)) { fs.CopyTo(p.StandardInput.BaseStream); }
                         p.StandardInput.Close();
-                    } catch (Exception) { try { p.StandardInput.Close(); } catch (Exception) { } }
+                    } catch (Exception) { try { p.StandardInput.Close(); } catch (Exception) { /* docker may have ended already; its own error output says why */ } }   // background thread: no log here, docker's exit code and error text report it
                 });
                 t.IsBackground = true;
                 t.Start();
@@ -102,7 +102,7 @@ namespace Dcm {
                 k.CreateNoWindow = true;
                 Process kp = Process.Start(k);
                 kp.WaitForExit(5000);
-            } catch (Exception) { }
+            } catch (Exception) { /* best effort: the process may have ended on its own meanwhile */ }
         }
 
         // Quotes one argument the way CommandLineToArgvW reads it back.
@@ -204,7 +204,7 @@ namespace Dcm {
             int on = 1;
             try {
                 if (DwmSetWindowAttribute(hwnd, 20, ref on, 4) != 0) { DwmSetWindowAttribute(hwnd, 19, ref on, 4); }
-            } catch (Exception) { }
+            } catch (Exception) { /* older Windows: no dark title bar, the light one stays */ }
         }
     }
 

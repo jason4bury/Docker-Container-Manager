@@ -279,7 +279,7 @@ function Show-MissingEnv {
     if (-not $info -or -not $m -or $m.Name -ne $info.Machine) { return }
     if ($script:EnvCheckForm) { $script:EnvCheckForm.Window.Activate(); return }
     $w = New-XamlObject $missingEnvXaml
-    try { $w.Owner = $window } catch { $w.WindowStartupLocation = 'CenterScreen' }
+    try { $w.Owner = $window } catch { $w.WindowStartupLocation = 'CenterScreen' }   # expected while the main window isn't shown yet: centre it instead
     if ($window.Icon) { $w.Icon = $window.Icon }
     $f = @{ Window = $w; Machine = $m.Name; Boxes = [ordered]@{} }
     foreach ($n in 'TxtEnvTitle', 'TxtEnvIntro', 'GridEnv', 'ChkEnvLocal', 'TxtEnvNote', 'BtnEnvCopy', 'BtnEnvAdd', 'BtnEnvLater') { $f[$n] = $w.FindName($n) }
@@ -349,7 +349,7 @@ function Show-MissingEnv {
             $info = $script:EnvMissing
             if (-not $info) { return }
             $text = ($info.Names | ForEach-Object { "{0}`tline {1}" -f $_, $info.Lines[$_] }) -join "`r`n"
-            try { [Windows.Clipboard]::SetText($text) } catch { Write-Verbose 'Clipboard busy.' }
+            try { [Windows.Clipboard]::SetText($text) } catch { Write-Activity "Couldn't copy the names to the clipboard: $($_.Exception.Message)" }
         })
     $f.BtnEnvAdd.Add_Click({ Save-MissingEnv })
     $f.BtnEnvLater.Add_Click({ $script:EnvCheckForm.Window.Close() })

@@ -641,7 +641,7 @@ function Save-AutoGroupsFile {
     if ($problem) {
         # Put the original back from the backup, so the file is as it was.
         $restored = $false
-        if ($s.Bak) { try { Copy-Item -LiteralPath $s.Bak -Destination $script:ComposePath -Force; $restored = $true } catch { Write-Verbose 'Restore failed.' } }
+        if ($s.Bak) { try { Copy-Item -LiteralPath $s.Bak -Destination $script:ComposePath -Force; $restored = $true } catch { Write-Activity "Couldn't put the original back from the backup: $($_.Exception.Message)" } }
         $problem += if ($restored) { ' The original was put back from the backup.' } else { " Put the backup back by hand: $($s.Bak)" }
         Stop-SaveGroups 'Verify' $problem
         return

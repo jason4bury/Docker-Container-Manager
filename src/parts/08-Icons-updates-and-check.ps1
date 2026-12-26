@@ -87,7 +87,7 @@ function Get-IconImage([string]$Path) {
 function Update-Icons {
     $show = [bool]$script:Settings.DownloadIcons
     if ($show -and -not (Test-Path -LiteralPath $script:IconDir)) {
-        try { New-Item -ItemType Directory -Path $script:IconDir -Force | Out-Null } catch { $show = $false }
+        try { New-Item -ItemType Directory -Path $script:IconDir -Force | Out-Null } catch { Write-Activity "Couldn't make the icon folder, so no icons are shown: $($_.Exception.Message)"; $show = $false }
     }
     $fetch = [ordered]@{}
     foreach ($row in @($script:Rows)) {
@@ -239,7 +239,7 @@ function Read-UpdateCache {
             $when = [DateTime]::Parse([string]$p.Value.Checked, [Globalization.CultureInfo]::InvariantCulture, [Globalization.DateTimeStyles]::RoundtripKind)
             $script:RemoteDigests[$p.Name] = @{ Digest = [string]$p.Value.Digest; Checked = $when.ToLocalTime() }
         }
-    } catch { Write-Verbose "Update cache unreadable: $($_.Exception.Message)" }
+    } catch { Write-Activity "Couldn't read the saved update check results, so they'll be checked again: $($_.Exception.Message)" }
 }
 
 function Save-UpdateCache {
@@ -268,7 +268,7 @@ function Start-LocalDigestScan {
         foreach ($line in ($res.Output -split "`r?`n")) {
             $p = $line.Split('|')
             if ($p.Count -ne 2) { continue }
-            try { $tags = @($p[0] | ConvertFrom-Json); $digests = @($p[1] | ConvertFrom-Json) } catch { continue }
+            try { $tags = @($p[0] | ConvertFrom-Json); $digests = @($p[1] | ConvertFrom-Json) } catch { continue }   # not an image line (a warning from docker): skip it
             $d = @($digests | Where-Object { $_ } | ForEach-Object { ([string]$_ -split '@')[-1] })
             foreach ($t in $tags) { $k = Get-ImageKey ([string]$t); if ($k) { $map[$k] = $d } }
         }

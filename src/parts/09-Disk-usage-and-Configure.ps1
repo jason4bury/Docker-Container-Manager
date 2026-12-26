@@ -203,7 +203,7 @@ function Update-DiskWindow {
         $slot = @{ 'Images' = 0; 'Containers' = 1; 'Local Volumes' = 2; 'Build Cache' = 3 }
         foreach ($line in ($res.Output -split "`r?`n")) {
             if (-not $line.Trim()) { continue }
-            try { $o = $line | ConvertFrom-Json } catch { continue }
+            try { $o = $line | ConvertFrom-Json } catch { continue }   # not a JSON line (a warning from docker): skip it
             $n = $slot[[string]$o.Type]
             if ($null -eq $n) { continue }
             $total += ConvertFrom-SizeText $o.Size
@@ -240,7 +240,7 @@ function Update-DiskWindow {
         $list = New-Object System.Collections.Generic.List[object]
         foreach ($line in ($res.Output -split "`r?`n")) {
             if (-not $line.Trim()) { continue }
-            try { $o = $line | ConvertFrom-Json } catch { continue }
+            try { $o = $line | ConvertFrom-Json } catch { continue }   # not a JSON line (a warning from docker): skip it
             $img = New-Object Dcm.ImageInfo
             $img.Repository = [string]$o.Repository
             $img.Tag = [string]$o.Tag
