@@ -5,6 +5,9 @@ All notable changes to this project are documented here. The format follows
 `<major>.<minor>` and a two-digit minor (v1.00, v1.01 ... v1.10) to match the release names.
 
 ## [Unreleased]
+### Changed
+- The script is split into 14 parts in `src\parts` (a `parts` folder beside the script in the release), so it's
+  easier to work on. The app itself works just as before.
 
 ## [1.22] - 2026-12-25
 ### Added

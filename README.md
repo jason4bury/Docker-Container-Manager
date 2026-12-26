@@ -62,7 +62,7 @@ The screenshot uses the demo project in [`docs/demo/`](docs/demo/docker-compose.
 
 Nothing is installed and no Windows settings are changed. The shortcut runs the script with PowerShell's execution policy bypassed for that run only. If the app doesn't open, run `"Docker Container Manager.cmd" debug` from a command prompt to start it in that window and see any errors.
 
-**From the repo:** clone it and double-click **Start Docker Container Manager.cmd**. It starts `src\Docker-Container-Manager.ps1` the same way.
+**From the repo:** clone it and double-click **Start Docker Container Manager.cmd**. It starts `src\Docker-Container-Manager.ps1` the same way. That script loads the rest of the app from `src\parts\` (in a release, the `parts` folder beside it), in numbered order, so keep the folder with it.
 
 In the Home Launcher, the app is listed under Windows once `Build.cmd` has made `Builds\Docker Container Manager.lnk`.
 

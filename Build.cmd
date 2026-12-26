@@ -68,7 +68,7 @@ try {
 
     # --- 2. Syntax and version ---
     $srcDir = Split-Path -Parent $script
-    foreach ($ps1 in Get-ChildItem -LiteralPath $srcDir -Filter '*.ps1' -File) {
+    foreach ($ps1 in Get-ChildItem -LiteralPath $srcDir -Filter '*.ps1' -File -Recurse) {   # src\parts too
         $tokens = $null; $parseErrors = $null
         [void][System.Management.Automation.Language.Parser]::ParseFile($ps1.FullName, [ref]$tokens, [ref]$parseErrors)
         if ($parseErrors.Count -gt 0) {
