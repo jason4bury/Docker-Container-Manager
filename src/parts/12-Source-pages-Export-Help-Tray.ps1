@@ -405,7 +405,7 @@ $script:HelpTopics = [ordered]@{
         '- Service, Service name, Name, App or Application: the service name in the compose file (the one column that''s needed). Container works too when there''s no Container name column.',
         '- Container name (or container_name): compared with container_name. With no Service column, the rows are matched by container name.',
         '- Image (or Docker image, Image name): nginx, nginx:latest and docker.io/library/nginx:latest count as the same.',
-        '- Port, Ports, Host port or Port mapping: 8080:80 is host port 8080 to port 80 inside; 8080 alone is the host port. Several go in one cell with commas, and - or none means no ports.',
+        '- Port, Ports, Host port or Port mapping: 8080:80 is host port 8080 to port 80 inside; 8080 alone is the host port. Several go in one cell with commas or spaces, and - or none means no ports. Without /udp anywhere in the cell, protocols aren''t compared, so 3389:3389 matches a port the compose file opens for both tcp and udp.',
         'Several blocks of these columns side by side (for example Service, Image, Ports, then Service, Image, Ports again) all count. An empty cell isn''t compared, and rows without a name are skipped.',
         '- Other sheet... picks another .xlsx file, Compare again (or F5) reads the sheet and the compose file again, and Copy puts the selected lines (or all of them) on the clipboard.'
     )

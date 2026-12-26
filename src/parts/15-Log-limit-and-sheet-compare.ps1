@@ -367,9 +367,15 @@ function Get-SheetPortList([string]$Text) {
 }
 
 # Ports match when the lists are the same. A sheet port with no colon (8080)
-# is the published port only, so it's compared with the published side.
+# is the published port only, so it's compared with the published side, and a
+# sheet with no /udp or /tcp anywhere doesn't compare protocols.
 function Test-PortsMatch([string[]]$Compose, [string[]]$Sheet) {
     $c = @($Compose); $s = @($Sheet)
+    # A sheet that never names a protocol (3389:3389) means the port, whether compose opens it for tcp, udp or both.
+    if ($s.Count -and -not @($s | Where-Object { $_ -match '/' }).Count) {
+        $c = @($c | ForEach-Object { $_ -replace '/\w+$', '' } | Sort-Object -Unique)
+        $s = @($s | Sort-Object -Unique)
+    }
     if ($c.Count -ne $s.Count) { return $false }
     if (@($s | Where-Object { $_ -notmatch ':' }).Count) {
         $strip = { param($k) $proto = if ($k -match '(/\w+)$') { $Matches[1] } else { '' }; (($k -replace '/\w+$', '') -split ':')[0] + $proto }
