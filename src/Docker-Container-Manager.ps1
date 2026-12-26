@@ -33,7 +33,7 @@
     Opens that compose file.
 
 .NOTES
-    Version:   1.24 (keep in step with CHANGELOG.md)
+    Version:   1.25 (keep in step with CHANGELOG.md)
     Author:    Jason Rhodes
     Licence:   MIT - see LICENSE
     Settings:  %APPDATA%\Docker Container Manager\settings.json
@@ -48,7 +48,7 @@ param(
 $ErrorActionPreference = 'Stop'
 
 $script:AppName    = 'Docker Container Manager'
-$script:AppVersion = '1.24'
+$script:AppVersion = '1.25'
 $script:RepoUrl    = 'https://github.com/jason4bury/Docker-Container-Manager'
 $script:AppId      = 'jason4bury.Docker-Container-Manager'   # taskbar ID, the same as the shortcut's
 
@@ -94,6 +94,7 @@ $script:PartsDir = Join-Path $script:ProgramDir 'parts'
 . (Join-Path $script:PartsDir '12-Source-pages-Export-Help-Tray.ps1')
 . (Join-Path $script:PartsDir '13-Wiring-and-heartbeat.ps1')
 . (Join-Path $script:PartsDir '14-Machines-and-SSH.ps1')
+. (Join-Path $script:PartsDir '15-Log-limit-and-sheet-compare.ps1')
 
 # ---------------------------------------------------------------------------
 # Start

@@ -392,7 +392,22 @@ $script:HelpTopics = [ordered]@{
     'Check, Disk and updates' = @(
         '- Check finds mistakes in the compose file: spacing, ${...} variables, ports used twice, missing folders and more. Double-click a result to open the file at that line. Tidy spacing fixes the indents, and only saves when Docker reads the file the same.',
         '- Disk shows how much space images, containers, volumes and the build cache use. Each card has a small clean-up button next to the space it frees (red for unused volumes, which deletes their data and asks twice). A button is off when there''s nothing to free, and its tooltip shows the exact docker command.',
-        '- Check for updates asks each image''s registry whether a newer image is out, without downloading anything. Containers with one show a note, and the Updates available filter lists them.'
+        '- Check for updates asks each image''s registry whether a newer image is out, without downloading anything. Containers with one show a note, and the Updates available filter lists them.',
+        '## Log size limit',
+        'Docker keeps everything a container writes to its log, for ever, unless it has a size limit. Check reads Docker''s settings (docker info, and Docker Desktop''s daemon.json in .docker in your user folder) and shows a warning when the json-file log driver has no max-size. Double-click the warning for the steps:',
+        '- In Docker Desktop, open Settings > Docker Engine.',
+        '- Inside the outer { }, add "log-driver": "json-file", and "log-opts": { "max-size": "10m", "max-file": "3" } (with a comma after the line before).',
+        '- Press Apply & restart, then Recreate (or Apply changes) so the containers already there get the limit too.',
+        'Services that set their own limit in the compose file (logging: options: max-size:) are already fine, and the warning says how many don''t. The app never changes Docker''s settings. For another machine, or a Docker that isn''t Docker Desktop, it can''t read the settings, so Suggestions says it couldn''t tell instead of warning.',
+        '## Compare with a spreadsheet',
+        'Compare with sheet... in the Check window lists the differences between the compose file and a spreadsheet (.xlsx) that lists your containers: services in the compose file that aren''t in the sheet, rows in the sheet that aren''t in the compose file, and a different image, ports or container_name. The file picker starts in the compose file''s folder. The sheet is only read (Excel isn''t needed, and the file can be open in Excel at the same time).',
+        'The app looks in the first 20 rows of each sheet, in order, for a header row it understands, and uses the first sheet that has one. Upper and lower case, spaces, _ and - don''t matter:',
+        '- Service, Service name, Name, App or Application: the service name in the compose file (the one column that''s needed). Container works too when there''s no Container name column.',
+        '- Container name (or container_name): compared with container_name. With no Service column, the rows are matched by container name.',
+        '- Image (or Docker image, Image name): nginx, nginx:latest and docker.io/library/nginx:latest count as the same.',
+        '- Port, Ports, Host port or Port mapping: 8080:80 is host port 8080 to port 80 inside; 8080 alone is the host port. Several go in one cell with commas, and - or none means no ports.',
+        'Several blocks of these columns side by side (for example Service, Image, Ports, then Service, Image, Ports again) all count. An empty cell isn''t compared, and rows without a name are skipped.',
+        '- Other sheet... picks another .xlsx file, Compare again (or F5) reads the sheet and the compose file again, and Copy puts the selected lines (or all of them) on the clipboard.'
     )
     'Group automatically' = @(
         'When some containers have no group, the bar above the list shows Group automatically. It suggests a group for each one from its image name, reusing the groups already in your file.',

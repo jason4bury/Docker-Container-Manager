@@ -6,6 +6,17 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.25] - 2026-12-26
+### Added
+- **Check** warns when Docker keeps container logs with no size limit, so they can slowly fill the disk. Double-click
+  the warning for the steps to set one in Docker Desktop (Settings > Docker Engine, add `"log-driver": "json-file"` and
+  `"log-opts": { "max-size": "10m", "max-file": "3" }`, then Apply & restart). The app only reads Docker's settings
+  (`docker info` and Docker Desktop's `daemon.json`) and never changes them. When it can't read them (another machine,
+  or a Docker that isn't Docker Desktop) it says it couldn't tell, under Suggestions, instead of warning.
+- **Compare with sheet...** in the Check window: pick a spreadsheet (`.xlsx`) that lists your containers and see the
+  differences with the compose file: services missing from the sheet, rows in the sheet that aren't in the compose
+  file, and a different image, ports or container name. Columns are found by their header names (Help lists the ones
+  it understands). The sheet is read without Excel and is never changed.
 ## [1.24] - 2026-12-26
 ### Fixed
 - The small dots that separate bits of text (in the project line, the status bar, the compose check, Configure,

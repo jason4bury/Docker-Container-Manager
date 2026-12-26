@@ -6,7 +6,7 @@
 
 Run and organise the containers in your Docker Compose file, in groups, from one Windows window.
 
-![Version](https://img.shields.io/badge/version-v1.24-blue) ![Platform](https://img.shields.io/badge/platform-Windows-0078D6) ![PowerShell](https://img.shields.io/badge/PowerShell-5.1%20%7C%207-5391FE) ![Licence](https://img.shields.io/badge/licence-MIT-green) ![Last commit](https://img.shields.io/github/last-commit/jason4bury/Docker-Container-Manager)
+![Version](https://img.shields.io/badge/version-v1.25-blue) ![Platform](https://img.shields.io/badge/platform-Windows-0078D6) ![PowerShell](https://img.shields.io/badge/PowerShell-5.1%20%7C%207-5391FE) ![Licence](https://img.shields.io/badge/licence-MIT-green) ![Last commit](https://img.shields.io/github/last-commit/jason4bury/Docker-Container-Manager)
 
 ## ✨ Features
 
@@ -23,6 +23,8 @@ A PowerShell/WPF front end for `docker compose`, made for compose files with doz
 - **One click to a container's web page**, from its first published port or a `home.url` label.
 - **Logs window** with follow, timestamps, search (with a Clear button), copy and save.
 - **Check compose file**: finds broken `${...}` variables, spacing mistakes (tabs, uneven indents, a setting indented into the wrong section, a missing space after `:` or `-`), host ports used twice, duplicate names, `depends_on` pointing at nothing, values missing from `.env`, missing folders, services without a group, unpinned images and passwords written in the file. Double-click a result to open the file at that line. The header button shows how many errors and warnings there are.
+- **Log size limit**: Check warns when Docker keeps container logs with no size limit (the json-file driver with no `max-size`), which can slowly fill the disk, and double-clicking the warning shows the steps to set one in Docker Desktop (Settings > Docker Engine: `"log-driver": "json-file", "log-opts": { "max-size": "10m", "max-file": "3" }`, then Apply & restart). It only reads `docker info` and Docker Desktop's `daemon.json`; it never changes them. For another machine, or a Docker that isn't Docker Desktop, it says it couldn't tell rather than warn.
+- **Compare with sheet**: in the Check window, picks a spreadsheet (`.xlsx`) that lists your containers and shows the differences: services in the compose file that aren't in the sheet, rows in the sheet that aren't in the compose file, and a different image, ports or `container_name`. Columns are found by their header names (Service or Name, Container name, Image, Ports; case doesn't matter; blocks side by side work too; Help lists them all). The sheet is read without Excel and never changed.
 - **Activity log** showing every docker command it runs and what Docker said, with Cancel.
 - **Progress window** while containers start, stop or update, with Docker's output as it happens. It closes itself 10 seconds after the work succeeds, counting down on its Close button.
 - **Finished box**: if you pressed **Hide** on the progress window (or turned it off), a box in the bottom-right corner says when Docker has finished. Success closes itself after 10 seconds; a failure shows what Docker said, with **Show log**, and stays until closed.
@@ -57,7 +59,7 @@ The screenshot uses the demo project in [`docs/demo/`](docs/demo/docker-compose.
 
 ## 📦 Installation
 
-1. Download `Docker-Container-Manager-v1.24.zip` from the [latest release](../../releases/latest) and unzip it wherever you like to keep it.
+1. Download `Docker-Container-Manager-v1.25.zip` from the [latest release](../../releases/latest) and unzip it wherever you like to keep it.
 2. Double-click **Docker Container Manager.cmd** in the unzipped folder. It makes a **Docker Container Manager** shortcut there and in the Start menu, and starts the app. From then on, use the shortcut, the Start menu or a pinned taskbar button.
 
 Nothing is installed and no Windows settings are changed. The shortcut runs the script with PowerShell's execution policy bypassed for that run only. If the app doesn't open, run `"Docker Container Manager.cmd" debug` from a command prompt to start it in that window and see any errors.

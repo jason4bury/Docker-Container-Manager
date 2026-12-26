@@ -165,6 +165,7 @@ function Start-ConfigLoad {
     }
     $script:LoadingGen = $script:ConfigGen
     Set-Status 'Reading the compose file...'
+    if ($script:LogSizeCheck -and $script:LogSizeCheck.Retry) { $script:LogSizeCheck = $null }   # Docker wasn't answering last time
     if ($script:CheckForm) { Update-CheckWindow } else { Update-CheckBadge }
     # --no-env-resolution: a missing env_file on this machine shouldn't hide the whole list.
     # Compose before 2.24 (Synology ships 2.20) doesn't know --no-env-resolution.

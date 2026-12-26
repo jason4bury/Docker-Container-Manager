@@ -376,6 +376,8 @@ $checkXaml = @'
                 </StackPanel>
             </StackPanel>
             <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Bottom">
+                <Button x:Name="BtnCheckSheet" Content="Compare with sheet..." Tag="&#xE9F9;" Style="{StaticResource Btn}"
+                        ToolTip="List the differences between the compose file and a spreadsheet (.xlsx) of your containers. The sheet is only read."/>
                 <Button x:Name="BtnCheckTidy" Content="Tidy spacing" Tag="&#xE8E4;" Style="{StaticResource Btn}"
                         ToolTip="Re-indent the whole file to two spaces per level. Saved only if Docker reads the result exactly the same."/>
                 <Button x:Name="BtnCheckAgain" Content="Check again" Tag="&#xE72C;" Style="{StaticResource Btn}"/>
@@ -461,11 +463,15 @@ $checkXaml = @'
 function Invoke-ComposeCheck {
     if (-not $script:ComposePath -or -not (Test-Path -LiteralPath $script:ComposePath)) { return @() }
     try {
-        return @(Test-ComposeFile -Path $script:ComposePath -Prefix ([string]$script:Settings.LabelPrefix))
+        $found = @(Test-ComposeFile -Path $script:ComposePath -Prefix ([string]$script:Settings.LabelPrefix))
     } catch {
         Write-Activity "Compose check failed: $($_.Exception.Message)"
-        return @()
+        $found = @()
     }
+    # Docker's own log size limit (see 15-Log-limit-and-sheet-compare.ps1).
+    $log = Get-LogLimitFinding
+    if ($log) { $found += $log }
+    return $found
 }
 
 function Update-CheckBadge([object[]]$Findings) {
@@ -508,6 +514,7 @@ function Open-CheckFinding {
     $c = $script:CheckForm
     if (-not $c) { return }
     $f = $c.Grid.SelectedItem
+    if ($f -is [Dcm.Finding] -and $f.Check -eq 'Log size') { Show-LogLimitHelp $c.Window; return }
     if ($f -is [Dcm.Finding]) { Open-InEditor $script:ComposePath $f.Line }
 }
 
@@ -523,7 +530,8 @@ function Show-Check {
         ChkErrors = $w.FindName('ChkErrors'); ChkWarnings = $w.FindName('ChkWarnings'); ChkInfo = $w.FindName('ChkInfo')
     }
     foreach ($n in 'ChkErrors', 'ChkWarnings', 'ChkInfo') { $script:CheckForm[$n].Add_Click({ Show-CheckFindings }) }
-    $w.FindName('BtnCheckAgain').Add_Click({ Update-CheckWindow })
+    $w.FindName('BtnCheckAgain').Add_Click({ $script:LogSizeCheck = $null; Update-CheckWindow })
+    $w.FindName('BtnCheckSheet').Add_Click({ Show-SheetCompare })
     $w.FindName('BtnCheckTidy').Add_Click({ Invoke-TidySpacing })
     $w.FindName('BtnCheckOpen').Add_Click({ Open-CheckFinding })
     $w.FindName('BtnCheckCopy').Add_Click({
@@ -546,7 +554,7 @@ function Show-Check {
             param($src, $e)
             if ($e.Key -eq 'Escape') { $src.Close() }
             elseif ($e.Key -eq 'Enter') { Open-CheckFinding; $e.Handled = $true }
-            elseif ($e.Key -eq 'F5') { Update-CheckWindow; $e.Handled = $true }
+            elseif ($e.Key -eq 'F5') { $script:LogSizeCheck = $null; Update-CheckWindow; $e.Handled = $true }
         })
     $w.Add_Closed({ $script:CheckForm = $null })
     $w.Show()
