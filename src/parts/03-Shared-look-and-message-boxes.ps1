@@ -16,6 +16,7 @@ $script:SharedResources = @'
     <SolidColorBrush x:Key="Warn" Color="%%Warn%%"/>
     <SolidColorBrush x:Key="Bad" Color="%%Bad%%"/>
     <SolidColorBrush x:Key="Off" Color="%%Off%%"/>
+    <SolidColorBrush x:Key="ScrollThumbFill" Color="%%ScrollThumbFill%%"/>
     <SolidColorBrush x:Key="Orphan" Color="%%Orphan%%"/>
     <SolidColorBrush x:Key="Hover" Color="%%Hover%%"/>
     <SolidColorBrush x:Key="GroupHover" Color="%%GroupHover%%"/>
@@ -284,7 +285,7 @@ $script:DarkStyles = @'
     <Style x:Key="ScrollThumb" TargetType="Thumb">
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="Thumb"><Border CornerRadius="4" Margin="2" Background="{StaticResource Off}"/></ControlTemplate>
+                <ControlTemplate TargetType="Thumb"><Border CornerRadius="4" Margin="2" Background="{StaticResource ScrollThumbFill}"/></ControlTemplate>
             </Setter.Value>
         </Setter>
     </Style>

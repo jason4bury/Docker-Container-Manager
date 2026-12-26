@@ -471,6 +471,9 @@ function Show-Settings {
 # Only the newest few versions; older ones are in the full CHANGELOG on GitHub
 # (the "Older versions" link under the list).
 $script:WhatsNew = [ordered]@{
+    '1.26' = @(
+        'Easier-to-see scrollbars in the light look: the scrollbar handle is now a darker shade, so it stands out from the window behind it. The dark look is unchanged.'
+    )
     '1.25' = @(
         'Check warns when Docker keeps container logs with no size limit (so they can fill the disk), with the steps to set one in Docker Desktop. The app only reads Docker''s settings.',
         'Compare with sheet... in the Check window lists the differences between the compose file and a spreadsheet (.xlsx) of your containers: missing services, extra rows, and a different image, ports or container name.'

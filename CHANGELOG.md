@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.26] - 2026-12-26
+### Changed
+- Easier-to-see scrollbars in the light look: the scrollbar handle is now a darker shade, so it stands out from the window behind it. The dark look is unchanged.
+
 ## [1.25] - 2026-12-26
 ### Added
 - **Check** warns when Docker keeps container logs with no size limit, so they can slowly fill the disk. Double-click

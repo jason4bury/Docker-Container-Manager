@@ -351,14 +351,14 @@ function Update-Calls {
 $script:Palettes = @{
     Light = @{
         Ink = '#1B2A3D'; SoftInk = '#5B6B80'; Page = '#F2F5F9'; Card = '#FFFFFF'; Edge = '#D9E1EA'; Accent = '#1769C2'
-        AccentSoft = '#E3EFFC'; Navy = '#0E2238'; Ok = '#2DA44E'; Warn = '#D99A06'; Bad = '#CF2F3F'; Off = '#97A3B3'
+        AccentSoft = '#E3EFFC'; Navy = '#0E2238'; Ok = '#2DA44E'; Warn = '#D99A06'; Bad = '#CF2F3F'; Off = '#97A3B3'; ScrollThumbFill = '#7E8C9E'
         Orphan = '#8250DF'; Hover = '#F3F7FC'; GroupHover = '#F0F4F9'; Selected = '#B6D4F7'; NoteInk = '#B07A00'
         HeadA = '#0E2238'; HeadB = '#1769C2'; BadgeBg = '#DDF4E4'; BadgeInk = '#1A7F37'
         InfoBg = '#E3EFFC'; InfoEdge = '#9CC3F0'; WarnBg = '#FFF4D6'; WarnEdge = '#E8C66A'; ErrorBg = '#FDE3E6'; ErrorEdge = '#EBA2AA'
     }
     Dark = @{
         Ink = '#E6EDF3'; SoftInk = '#9AA8B8'; Page = '#161B22'; Card = '#1F2630'; Edge = '#333D4A'; Accent = '#4C9BEA'
-        AccentSoft = '#23364D'; Navy = '#0B1220'; Ok = '#3FB950'; Warn = '#D8A31A'; Bad = '#F0626E'; Off = '#6E7B8B'
+        AccentSoft = '#23364D'; Navy = '#0B1220'; Ok = '#3FB950'; Warn = '#D8A31A'; Bad = '#F0626E'; Off = '#6E7B8B'; ScrollThumbFill = '#6E7B8B'
         Orphan = '#A27BEA'; Hover = '#26303C'; GroupHover = '#26303C'; Selected = '#335F93'; NoteInk = '#E3B341'
         HeadA = '#0B1220'; HeadB = '#1A4F8A'; BadgeBg = '#1F3A28'; BadgeInk = '#56D364'
         InfoBg = '#1D3350'; InfoEdge = '#3B6A9E'; WarnBg = '#3A2F12'; WarnEdge = '#8A6D1E'; ErrorBg = '#3D1E24'; ErrorEdge = '#8F3A45'
