@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.27] - 2026-12-27
+
+### Changed
+- **Help** has a new look, like Download Queue Board's: buttons along the top for each page (Getting started, Containers, Groups, Other machines, Configure, Check and Disk, Tools and More), a big title for the page, headings in the app's colour, and lists with bullets and numbers so the steps are easier to follow. The wording is the same, just grouped into pages; the README link is still at the bottom.
+
 ## [1.26] - 2026-12-26
 ### Changed
 - Easier-to-see scrollbars in the light look: the scrollbar handle is now a darker shade, so it stands out from the window behind it. The dark look is unchanged.

@@ -300,175 +300,172 @@ function Export-List {
 }
 
 # ---------------------------------------------------------------------------
-# Help window (Help button or F1): topics on the left, the text on the right.
-# A line starting with "- " is a bullet; "## " starts a small heading.
+# Help window (Help button or F1): a button for each page along the top, like Download
+# Queue Board's. "=== " starts a page, "## " a heading, "- " a bullet and "1. " a step.
 # ---------------------------------------------------------------------------
-$script:HelpTopics = [ordered]@{
-    'Getting started' = @(
-        'Docker Container Manager runs the containers in a Docker Compose file (docker-compose.yml) and shows how each one is doing.',
-        '- Press Compose file... and pick your docker-compose.yml. Next time the app opens the same file.',
-        '- Pick a group on the left, or All containers.',
-        '- Select one or more containers (Ctrl+click, Shift+click or Ctrl+A) and use the buttons above the list.',
-        'Everything the app does is a normal docker command, listed with what Docker said in the Activity log at the bottom.',
-        'To try it out safely, open docs\demo\docker-compose.yml from the app''s folder and press Start all.'
-    )
-    'The lists at the top' = @(
-        '## Containers on',
-        'Which computer''s Docker the app shows and controls: This PC, or another machine (a Linux laptop, a VM, a Synology NAS) reached over SSH. Machines... in this list adds or changes them.',
-        '## Compose file',
-        'The compose file on this PC that the app reads (the one in bold). Each machine remembers the file you last used with it.',
-        'Other compose file... at the end of the list picks a file anywhere on this PC (like the Compose file... button). Right-click any other entry for Remove from list; the file itself is never touched. The file that''s open can''t be removed until you switch to another one.',
-        'With another machine picked, the box reads Send from: that machine runs its own copy of the file, and the file here is the master copy. Send copies it across.',
-        '## Variables from',
-        'The box next to the compose file says where its ${...} variables come from, such as .env, .env on NAS, or Env_Windows (master folder). Click it to open that file, as the .env button does.'
-    )
-    'Groups and labels' = @(
-        'Groups come from labels in the compose file, so they travel with the file:',
-        '- home.group: the group a container is listed under. Without it, it''s under Ungrouped.',
-        '- home.url: its web page (home.url=none hides the link). Without it, the first published port is used.',
-        '- home.description: the tooltip in the list.',
-        '- home.icon and home.color: its icon, and its group''s colour.',
-        '- home.source: its source page (GitHub, GitLab and so on).',
-        'The home part can be changed in Settings. Adding or changing a label marks the container Changed until you press Apply changes.'
-    )
-    'The list and cards' = @(
-        'Each container shows a dot for its state, its name and icon, the state, how long it''s been up or down, its web page, its image and a note when something needs doing (for example Changed, or a newer image).',
-        '- Cards (or Ctrl+T) switches between the list and cards; each card has start, stop, configure and logs buttons.',
-        '- The box next to Search shows only running, stopped, problem, changed or updatable containers.',
-        '- Search finds containers by name, image, group or port. Clear (or Esc) empties it.',
-        '- Groups on the left show how many are running, with a red dot when something in the group needs a look.',
-        'The list is checked again every few seconds, and whenever the compose file or .env is saved.'
-    )
-    'Right-click menu' = @(
-        'Right-click one or more containers for:',
-        '- Start, Stop and Restart,',
-        '- Update (download the newest image and recreate) and Recreate (make the container again from the compose file),',
-        '- Configure, Logs, Open web page and Source page,',
-        '- Copy name, and Edit source links (your own list of project pages),',
-        '- Remove container: stops and deletes the container. Its image, volumes and data folders are kept, and Start makes it again.'
-    )
-    'Logs' = @(
-        'Logs (Ctrl+L) opens a window with the selected container''s log. Several can be open at once.',
-        '- Follow keeps showing new lines as they come.',
-        '- Search, copy and save the log from the window. Clear empties the find box.'
-    )
-    'Starting, stopping and updating' = @(
-        '- Start creates the containers if needed and starts them (docker compose up -d).',
-        '- Stop and Restart do what they say. Stopped containers keep their data.',
-        '- Update downloads the newest image and recreates the container on it. Stopped ones stay stopped.',
-        '- Start all, Stop all and Update all in the bar above the list work on the whole group (or everything, after asking).',
-        '- Right-click a container for Recreate, Copy name, Source page and Remove container.',
-        'Changed means the compose file says something different from the running container. Apply changes recreates those containers; their data in volumes and folders is kept.'
-    )
-    'Other machines and Send' = @(
-        'Pick a machine in Containers on and every docker command runs there over SSH, using that machine''s copy of the compose file.',
-        '- Machines... sets the SSH login, the folder with the compose file, the Env_ file to send as .env, and Portainer''s data folder.',
-        '- SSH key help shows the one-time setup, with a Copy button for each command; Test connection checks it.',
-        '- If a machine doesn''t answer within 2 minutes, the bar at the top says so and what to check (switched on, connected, SSH login right in Machines). The command that timed out is in the Activity log. An IP address in the SSH login is often more reliable than a name.',
-        '- Send backs up the files on the machine, then copies your compose file (and the Env_ file as .env) there. Nothing restarts; press Apply changes afterwards.',
-        '## Missing .env values',
-        'Before the app reads a machine''s compose file, it checks that machine''s .env for every ${NAME} the compose file uses. Variables with a default, such as ${NAME:-x}, don''t count.',
-        '- If some are missing, a window lists them, with the line they''re used on and the value this PC uses (if any). A yellow bar stays at the top until they''re set; Add values... opens the window again.',
-        '- Type the value that machine should use (a path as the machine sees it, such as /volume1/music) and press Add to .env. Empty boxes are skipped.',
-        '- Only new lines are added to the end of the machine''s .env, after a dated .bak copy. Nothing already in it changes, and this PC''s .env is never sent.',
-        '- When the machine gets its .env from an Env_ file, the values are filled in from that file and can be added to it too, so the next Send keeps them.',
-        '## Master folders',
-        'A folder that keeps Env_ templates (Env_Windows, Env_Synology and so on) and no .env is a master folder: the one you copy to each machine, where one Env_ file becomes that machine''s .env. It never needs a .env of its own, so the app doesn''t warn about one or make one there. Check tests its variables against each Env_ template instead. On This PC its variables are read from Env_Windows (or the first Env_ file if there''s no Env_Windows), without making a .env. Configure shows .env values but only changes them for a machine that gets an Env_ file. The .env button opens the Master folder window, which lists each Env_ template with the machines that use it, an Edit button for each, and Open folder.',
-        '## Machines that keep their own .env',
-        'With .env comes from set to (leave .env as it is), Send never copies a .env there, so Configure shows that machine''s own .env values (from its last check) read only. Add new ones with Missing .env values, or change them on the machine.',
-        '## The usual routine for a NAS',
-        '- Pick the NAS in Containers on.',
-        '- Edit the master copy on this PC (Edit, or Configure).',
-        '- Press Send, then Apply changes.'
-    )
-    'Configure' = @(
-        'Configure (Ctrl+E) shows a container''s settings from the compose file and .env: environment variables, API keys and passwords.',
-        '- Change a value and press Save, or Save and recreate to use it straight away.',
-        '- .env values are saved in .env on This PC, or in the picked machine''s Env_ file. In a master folder, or for a machine that keeps its own .env, they''re read only.',
-        '- Values written in the compose file can be moved to .env, which is the safer place for passwords.',
-        '- It also opens the container''s host folders, a shell inside it, its web page and its logs.',
-        'Both files are backed up before anything is saved.'
-    )
-    'Check, Disk and updates' = @(
-        '- Check finds mistakes in the compose file: spacing, ${...} variables, ports used twice, missing folders and more. Double-click a result to open the file at that line. Tidy spacing fixes the indents, and only saves when Docker reads the file the same.',
-        '- Disk shows how much space images, containers, volumes and the build cache use. Each card has a small clean-up button next to the space it frees (red for unused volumes, which deletes their data and asks twice). A button is off when there''s nothing to free, and its tooltip shows the exact docker command.',
-        '- Check for updates asks each image''s registry whether a newer image is out, without downloading anything. Containers with one show a note, and the Updates available filter lists them.',
-        '## Log size limit',
-        'Docker keeps everything a container writes to its log, for ever, unless it has a size limit. Check reads Docker''s settings (docker info, and Docker Desktop''s daemon.json in .docker in your user folder) and shows a warning when the json-file log driver has no max-size. Double-click the warning for the steps:',
-        '- In Docker Desktop, open Settings > Docker Engine.',
-        '- Inside the outer { }, add "log-driver": "json-file", and "log-opts": { "max-size": "10m", "max-file": "3" } (with a comma after the line before).',
-        '- Press Apply & restart, then Recreate (or Apply changes) so the containers already there get the limit too.',
-        'Services that set their own limit in the compose file (logging: options: max-size:) are already fine, and the warning says how many don''t. The app never changes Docker''s settings. For another machine, or a Docker that isn''t Docker Desktop, it can''t read the settings, so Suggestions says it couldn''t tell instead of warning.',
-        '## Compare with a spreadsheet',
-        'Compare with sheet... in the Check window lists the differences between the compose file and a spreadsheet (.xlsx) that lists your containers: services in the compose file that aren''t in the sheet, rows in the sheet that aren''t in the compose file, and a different image, ports or container_name. The file picker starts in the compose file''s folder. The sheet is only read (Excel isn''t needed, and the file can be open in Excel at the same time).',
-        'The app looks in the first 20 rows of each sheet, in order, for a header row it understands, and uses the first sheet that has one. Upper and lower case, spaces, _ and - don''t matter:',
-        '- Service, Service name, Name, App or Application: the service name in the compose file (the one column that''s needed). Container works too when there''s no Container name column.',
-        '- Container name (or container_name): compared with container_name. With no Service column, the rows are matched by container name.',
-        '- Image (or Docker image, Image name): nginx, nginx:latest and docker.io/library/nginx:latest count as the same.',
-        '- Port, Ports, Host port or Port mapping: 8080:80 is host port 8080 to port 80 inside; 8080 alone is the host port. Several go in one cell with commas or spaces, and - or none means no ports. Without /udp anywhere in the cell, protocols aren''t compared, so 3389:3389 matches a port the compose file opens for both tcp and udp.',
-        'Several blocks of these columns side by side (for example Service, Image, Ports, then Service, Image, Ports again) all count. An empty cell isn''t compared, and rows without a name are skipped.',
-        '- Other sheet... picks another .xlsx file, Compare again (or F5) reads the sheet and the compose file again, and Copy puts the selected lines (or all of them) on the clipboard.'
-    )
-    'Group automatically' = @(
-        'When some containers have no group, the bar above the list shows Group automatically. It suggests a group for each one from its image name, reusing the groups already in your file.',
-        '- Change any group, type a new one, or clear it to leave that container ungrouped.',
-        '- Save groups adds one label line to each of them (after a backup) and changes nothing else. A service with no labels yet gets labels: straight after its container_name:. A Saving groups box shows each step; if one fails, the file is left as it was.',
-        '- My groups (in Group automatically and Settings) is your own list of which group each container goes in, kept on this PC as my-groups.txt. Group automatically uses it first and only guesses the rest; the From column says which. Update from current compose file fills it from the labels you already have. The Filter box shows only the containers or groups containing what you type; Clear empties it.',
-        '- The list is ready from the start: the app makes it from the built-in list (or, without one, from the first compose file it loads). Reset to built-in list in the My groups window goes back to it, after asking and a backup. Also add the new groups to My groups (in Group automatically) adds what you save.',
-        '- The containers then show Changed until you press Apply changes. On another machine, press Send first.'
-    )
-    'Portainer' = @(
-        'The Portainer button works on the machine picked in Containers on:',
-        '- Running: opens Portainer on port 9000.',
-        '- Stopped: starts it, then opens it.',
-        '- Not installed: asks for its data folder, shows the docker run line and asks before installing it.',
-        'Right-click the button to update Portainer (keeping its data) or change its data folder. Portainer Business asks for its licence key in its own page; the app never sees or keeps it.'
-    )
-    'Source pages' = @(
-        'Right-click a container and pick Source page (or press Source) to open its project page on GitHub, GitLab or Docker Hub. The app looks, in order, at:',
-        '- a home.source label on the service,',
-        '- your own source links (right-click > Edit source links, or the link in Settings). It''s a text file, source-links.txt, in the settings folder and stays on this PC: one "Name | address" per line,',
-        '- the address the image itself names,',
-        '- a guess from the image name.',
-        'The Activity log says which page was opened and where it came from.'
-    )
-    'Export' = @(
-        'Export... in the bar above the list saves the list as one web page (HTML): every group with its containers, icon, state, web page, image, source page and notes. When a group, filter or search is picked, it asks whether to save only the containers shown.',
-        'The page uses the app''s theme (Light, Dark, or the browser''s setting for System), with a Light / dark switch at the top. It prints in light, has no scripts and needs no other files, so it can be kept or sent as it is.'
-    )
-    'Progress and the Finished box' = @(
-        'While Docker works, the progress window shows what it says. Hide closes the window; the work carries on.',
-        'If the progress window was hidden (or is turned off in Settings), a box in the bottom-right corner of the screen says when Docker has finished. Success closes itself after 10 seconds; a failure shows what went wrong, with Show log, and stays until it''s closed.'
-    )
-    'Keyboard shortcuts' = @(
-        '- F1: this help',
-        '- F5: read the compose file and status again',
-        '- Ctrl+F: search',
-        '- Ctrl+T: list or cards',
-        '- Ctrl+E: configure the selected container',
-        '- Ctrl+L: logs of the selected container',
-        '- Enter or double-click: open the selected container''s web page',
-        '- Ctrl+A: select everything; Esc: clear the search'
-    )
-    'Settings and files' = @(
-        'Settings sets the label prefix, how often the status is checked, the editor (Check says whether it''s there and suggests VS Code, Notepad++ or Notepad wherever they''re installed; Choose another editor... picks any program), the theme, the tray, app icons, update checks, the progress window and the Finished box.',
-        '- Settings (settings.json), your source links (source-links.txt), My groups (my-groups.txt, with my-groups.bak.txt from the save before) and backups of the compose file and .env (Backups) are in %APPDATA%\Docker Container Manager.',
-        '- Downloaded icons are in %LOCALAPPDATA%\Docker Container Manager\Icons.',
-        '- Edit source links... and My groups... are links in Settings too.',
-        '- About (in the header) shows the version, what''s new in the latest three versions in sections that open and close (the newest open) with a link to the full changelog for older ones, this PC''s Docker and Compose versions, and the keys.',
-        'Nothing is installed: delete that folder to start again.'
-    )
-}
+$script:HelpText = @'
+=== Getting started
+## Getting started
+Docker Container Manager runs the containers in a Docker Compose file (docker-compose.yml) and shows how each one is doing.
+- Press Compose file... and pick your docker-compose.yml. Next time the app opens the same file.
+- Pick a group on the left, or All containers.
+- Select one or more containers (Ctrl+click, Shift+click or Ctrl+A) and use the buttons above the list.
+Everything the app does is a normal docker command, listed with what Docker said in the Activity log at the bottom.
+To try it out safely, open docs\demo\docker-compose.yml from the app's folder and press Start all.
+## Containers on
+Which computer's Docker the app shows and controls: This PC, or another machine (a Linux laptop, a VM, a Synology NAS) reached over SSH. Machines... in this list adds or changes them.
+## Compose file
+The compose file on this PC that the app reads (the one in bold). Each machine remembers the file you last used with it.
+Other compose file... at the end of the list picks a file anywhere on this PC (like the Compose file... button). Right-click any other entry for Remove from list; the file itself is never touched. The file that's open can't be removed until you switch to another one.
+With another machine picked, the box reads Send from: that machine runs its own copy of the file, and the file here is the master copy. Send copies it across.
+## Variables from
+The box next to the compose file says where its ${...} variables come from, such as .env, .env on NAS, or Env_Windows (master folder). Click it to open that file, as the .env button does.
+
+=== Containers
+## The list and cards
+Each container shows a dot for its state, its name and icon, the state, how long it's been up or down, its web page, its image and a note when something needs doing (for example Changed, or a newer image).
+- Cards (or Ctrl+T) switches between the list and cards; each card has start, stop, configure and logs buttons.
+- The box next to Search shows only running, stopped, problem, changed or updatable containers.
+- Search finds containers by name, image, group or port. Clear (or Esc) empties it.
+- Groups on the left show how many are running, with a red dot when something in the group needs a look.
+The list is checked again every few seconds, and whenever the compose file or .env is saved.
+## Right-click menu
+Right-click one or more containers for:
+- Start, Stop and Restart,
+- Update (download the newest image and recreate) and Recreate (make the container again from the compose file),
+- Configure, Logs, Open web page and Source page,
+- Copy name, and Edit source links (your own list of project pages),
+- Remove container: stops and deletes the container. Its image, volumes and data folders are kept, and Start makes it again.
+## Starting, stopping and updating
+- Start creates the containers if needed and starts them (docker compose up -d).
+- Stop and Restart do what they say. Stopped containers keep their data.
+- Update downloads the newest image and recreates the container on it. Stopped ones stay stopped.
+- Start all, Stop all and Update all in the bar above the list work on the whole group (or everything, after asking).
+- Right-click a container for Recreate, Copy name, Source page and Remove container.
+Changed means the compose file says something different from the running container. Apply changes recreates those containers; their data in volumes and folders is kept.
+## Logs
+Logs (Ctrl+L) opens a window with the selected container's log. Several can be open at once.
+- Follow keeps showing new lines as they come.
+- Search, copy and save the log from the window. Clear empties the find box.
+
+=== Groups
+## Groups and labels
+Groups come from labels in the compose file, so they travel with the file:
+- home.group: the group a container is listed under. Without it, it's under Ungrouped.
+- home.url: its web page (home.url=none hides the link). Without it, the first published port is used.
+- home.description: the tooltip in the list.
+- home.icon and home.color: its icon, and its group's colour.
+- home.source: its source page (GitHub, GitLab and so on).
+The home part can be changed in Settings. Adding or changing a label marks the container Changed until you press Apply changes.
+## Group automatically
+When some containers have no group, the bar above the list shows Group automatically. It suggests a group for each one from its image name, reusing the groups already in your file.
+- Change any group, type a new one, or clear it to leave that container ungrouped.
+- Save groups adds one label line to each of them (after a backup) and changes nothing else. A service with no labels yet gets labels: straight after its container_name:. A Saving groups box shows each step; if one fails, the file is left as it was.
+- My groups (in Group automatically and Settings) is your own list of which group each container goes in, kept on this PC as my-groups.txt. Group automatically uses it first and only guesses the rest; the From column says which. Update from current compose file fills it from the labels you already have. The Filter box shows only the containers or groups containing what you type; Clear empties it.
+- The list is ready from the start: the app makes it from the built-in list (or, without one, from the first compose file it loads). Reset to built-in list in the My groups window goes back to it, after asking and a backup. Also add the new groups to My groups (in Group automatically) adds what you save.
+- The containers then show Changed until you press Apply changes. On another machine, press Send first.
+
+=== Other machines
+## Other machines and Send
+Pick a machine in Containers on and every docker command runs there over SSH, using that machine's copy of the compose file.
+- Machines... sets the SSH login, the folder with the compose file, the Env_ file to send as .env, and Portainer's data folder.
+- SSH key help shows the one-time setup, with a Copy button for each command; Test connection checks it.
+- If a machine doesn't answer within 2 minutes, the bar at the top says so and what to check (switched on, connected, SSH login right in Machines). The command that timed out is in the Activity log. An IP address in the SSH login is often more reliable than a name.
+- Send backs up the files on the machine, then copies your compose file (and the Env_ file as .env) there. Nothing restarts; press Apply changes afterwards.
+## Missing .env values
+Before the app reads a machine's compose file, it checks that machine's .env for every ${NAME} the compose file uses. Variables with a default, such as ${NAME:-x}, don't count.
+- If some are missing, a window lists them, with the line they're used on and the value this PC uses (if any). A yellow bar stays at the top until they're set; Add values... opens the window again.
+- Type the value that machine should use (a path as the machine sees it, such as /volume1/music) and press Add to .env. Empty boxes are skipped.
+- Only new lines are added to the end of the machine's .env, after a dated .bak copy. Nothing already in it changes, and this PC's .env is never sent.
+- When the machine gets its .env from an Env_ file, the values are filled in from that file and can be added to it too, so the next Send keeps them.
+## Master folders
+A folder that keeps Env_ templates (Env_Windows, Env_Synology and so on) and no .env is a master folder: the one you copy to each machine, where one Env_ file becomes that machine's .env. It never needs a .env of its own, so the app doesn't warn about one or make one there. Check tests its variables against each Env_ template instead. On This PC its variables are read from Env_Windows (or the first Env_ file if there's no Env_Windows), without making a .env. Configure shows .env values but only changes them for a machine that gets an Env_ file. The .env button opens the Master folder window, which lists each Env_ template with the machines that use it, an Edit button for each, and Open folder.
+## Machines that keep their own .env
+With .env comes from set to (leave .env as it is), Send never copies a .env there, so Configure shows that machine's own .env values (from its last check) read only. Add new ones with Missing .env values, or change them on the machine.
+## The usual routine for a NAS
+- Pick the NAS in Containers on.
+- Edit the master copy on this PC (Edit, or Configure).
+- Press Send, then Apply changes.
+
+=== Configure
+## Configure
+Configure (Ctrl+E) shows a container's settings from the compose file and .env: environment variables, API keys and passwords.
+- Change a value and press Save, or Save and recreate to use it straight away.
+- .env values are saved in .env on This PC, or in the picked machine's Env_ file. In a master folder, or for a machine that keeps its own .env, they're read only.
+- Values written in the compose file can be moved to .env, which is the safer place for passwords.
+- It also opens the container's host folders, a shell inside it, its web page and its logs.
+Both files are backed up before anything is saved.
+
+=== Check and Disk
+## Check, Disk and updates
+- Check finds mistakes in the compose file: spacing, ${...} variables, ports used twice, missing folders and more. Double-click a result to open the file at that line. Tidy spacing fixes the indents, and only saves when Docker reads the file the same.
+- Disk shows how much space images, containers, volumes and the build cache use. Each card has a small clean-up button next to the space it frees (red for unused volumes, which deletes their data and asks twice). A button is off when there's nothing to free, and its tooltip shows the exact docker command.
+- Check for updates asks each image's registry whether a newer image is out, without downloading anything. Containers with one show a note, and the Updates available filter lists them.
+## Log size limit
+Docker keeps everything a container writes to its log, for ever, unless it has a size limit. Check reads Docker's settings (docker info, and Docker Desktop's daemon.json in .docker in your user folder) and shows a warning when the json-file log driver has no max-size. Double-click the warning for the steps:
+- In Docker Desktop, open Settings > Docker Engine.
+- Inside the outer { }, add "log-driver": "json-file", and "log-opts": { "max-size": "10m", "max-file": "3" } (with a comma after the line before).
+- Press Apply & restart, then Recreate (or Apply changes) so the containers already there get the limit too.
+Services that set their own limit in the compose file (logging: options: max-size:) are already fine, and the warning says how many don't. The app never changes Docker's settings. For another machine, or a Docker that isn't Docker Desktop, it can't read the settings, so Suggestions says it couldn't tell instead of warning.
+## Compare with a spreadsheet
+Compare with sheet... in the Check window lists the differences between the compose file and a spreadsheet (.xlsx) that lists your containers: services in the compose file that aren't in the sheet, rows in the sheet that aren't in the compose file, and a different image, ports or container_name. The file picker starts in the compose file's folder. The sheet is only read (Excel isn't needed, and the file can be open in Excel at the same time).
+The app looks in the first 20 rows of each sheet, in order, for a header row it understands, and uses the first sheet that has one. Upper and lower case, spaces, _ and - don't matter:
+- Service, Service name, Name, App or Application: the service name in the compose file (the one column that's needed). Container works too when there's no Container name column.
+- Container name (or container_name): compared with container_name. With no Service column, the rows are matched by container name.
+- Image (or Docker image, Image name): nginx, nginx:latest and docker.io/library/nginx:latest count as the same.
+- Port, Ports, Host port or Port mapping: 8080:80 is host port 8080 to port 80 inside; 8080 alone is the host port. Several go in one cell with commas or spaces, and - or none means no ports. Without /udp anywhere in the cell, protocols aren't compared, so 3389:3389 matches a port the compose file opens for both tcp and udp.
+Several blocks of these columns side by side (for example Service, Image, Ports, then Service, Image, Ports again) all count. An empty cell isn't compared, and rows without a name are skipped.
+- Other sheet... picks another .xlsx file, Compare again (or F5) reads the sheet and the compose file again, and Copy puts the selected lines (or all of them) on the clipboard.
+
+=== Tools
+## Portainer
+The Portainer button works on the machine picked in Containers on:
+- Running: opens Portainer on port 9000.
+- Stopped: starts it, then opens it.
+- Not installed: asks for its data folder, shows the docker run line and asks before installing it.
+Right-click the button to update Portainer (keeping its data) or change its data folder. Portainer Business asks for its licence key in its own page; the app never sees or keeps it.
+## Source pages
+Right-click a container and pick Source page (or press Source) to open its project page on GitHub, GitLab or Docker Hub. The app looks, in order, at:
+- a home.source label on the service,
+- your own source links (right-click > Edit source links, or the link in Settings). It's a text file, source-links.txt, in the settings folder and stays on this PC: one "Name | address" per line,
+- the address the image itself names,
+- a guess from the image name.
+The Activity log says which page was opened and where it came from.
+## Export
+Export... in the bar above the list saves the list as one web page (HTML): every group with its containers, icon, state, web page, image, source page and notes. When a group, filter or search is picked, it asks whether to save only the containers shown.
+The page uses the app's theme (Light, Dark, or the browser's setting for System), with a Light / dark switch at the top. It prints in light, has no scripts and needs no other files, so it can be kept or sent as it is.
+## Progress and the Finished box
+While Docker works, the progress window shows what it says. Hide closes the window; the work carries on.
+If the progress window was hidden (or is turned off in Settings), a box in the bottom-right corner of the screen says when Docker has finished. Success closes itself after 10 seconds; a failure shows what went wrong, with Show log, and stays until it's closed.
+
+=== More
+## Keyboard shortcuts
+- F1: this help
+- F5: read the compose file and status again
+- Ctrl+F: search
+- Ctrl+T: list or cards
+- Ctrl+E: configure the selected container
+- Ctrl+L: logs of the selected container
+- Enter or double-click: open the selected container's web page
+- Ctrl+A: select everything; Esc: clear the search
+## Settings and files
+Settings sets the label prefix, how often the status is checked, the editor (Check says whether it's there and suggests VS Code, Notepad++ or Notepad wherever they're installed; Choose another editor... picks any program), the theme, the tray, app icons, update checks, the progress window and the Finished box.
+- Settings (settings.json), your source links (source-links.txt), My groups (my-groups.txt, with my-groups.bak.txt from the save before) and backups of the compose file and .env (Backups) are in %APPDATA%\Docker Container Manager.
+- Downloaded icons are in %LOCALAPPDATA%\Docker Container Manager\Icons.
+- Edit source links... and My groups... are links in Settings too.
+- About (in the header) shows the version, what's new in the latest three versions in sections that open and close (the newest open) with a link to the full changelog for older ones, this PC's Docker and Compose versions, and the keys.
+Nothing is installed: delete that folder to start again.
+'@
 
 $helpXaml = @'
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Help" Width="940" Height="660" MinWidth="640" MinHeight="400" WindowStartupLocation="CenterOwner"
-        FontFamily="Segoe UI" FontSize="13" Background="{DynamicResource Page}" Foreground="{DynamicResource Ink}">
+        Title="Help" Width="1100" Height="880" MinWidth="640" MinHeight="400" WindowStartupLocation="CenterOwner"
+        FontFamily="Segoe UI" FontSize="14.5" Background="{DynamicResource Page}" Foreground="{DynamicResource Ink}">
     <Window.Resources><!--SHARED--></Window.Resources>
-    <DockPanel Margin="14">
-        <TextBlock DockPanel.Dock="Top" Text="Help" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,10"/>
-        <Grid DockPanel.Dock="Bottom" Margin="0,10,0,0">
+    <DockPanel Margin="22,18,22,16">
+        <WrapPanel x:Name="HelpTabs" DockPanel.Dock="Top" Margin="0,0,0,14"/>
+        <Grid DockPanel.Dock="Bottom" Margin="0,14,0,0">
             <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                 <TextBlock Text="More in the README: " Foreground="{StaticResource SoftInk}" VerticalAlignment="Center"/>
@@ -476,66 +473,97 @@ $helpXaml = @'
             </StackPanel>
             <Button x:Name="BtnHelpClose" Grid.Column="1" Content="Close" Style="{StaticResource PrimaryBtn}" IsCancel="True" Margin="0"/>
         </Grid>
-        <Grid>
-            <Grid.ColumnDefinitions><ColumnDefinition Width="230"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-            <ListBox x:Name="LstHelp" ScrollViewer.HorizontalScrollBarVisibility="Disabled" Margin="0,0,12,0" Background="{StaticResource Card}" BorderBrush="{StaticResource Edge}" Foreground="{StaticResource Ink}" Padding="2,4"/>
-            <Border Grid.Column="1" Background="{StaticResource Card}" BorderBrush="{StaticResource Edge}" BorderThickness="1" CornerRadius="8">
-                <ScrollViewer x:Name="HelpScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="18,14">
-                    <StackPanel x:Name="HelpBody"/>
-                </ScrollViewer>
-            </Border>
-        </Grid>
+        <Border BorderBrush="{StaticResource Edge}" BorderThickness="0,1,0,0" Padding="0,12,0,0">
+            <ScrollViewer x:Name="HelpScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel x:Name="HelpHost" Margin="0,0,14,0" MaxWidth="880" HorizontalAlignment="Left"/>
+            </ScrollViewer>
+        </Border>
     </DockPanel>
 </Window>
 '@
 
-function Show-HelpTopic {
+function Show-HelpTopic([string]$Page) {
     $h = $script:HelpForm
-    if (-not $h) { return }
-    $topic = [string]$h.List.SelectedItem
-    if (-not $topic) { return }
-    $body = $h.Body
-    $body.Children.Clear()
-    $ink = $h.Window.FindResource('Ink')
+    if (-not $h -or -not $h.Pages.Contains($Page)) { return }
+    $w = $h.Window
+    $accent = $w.FindResource('Accent')
+    $ink = $w.FindResource('Ink')
+    foreach ($k in $h.Buttons.Keys) { $h.Buttons[$k].Style = $w.FindResource($(if ($k -eq $Page) { 'PrimaryBtn' } else { 'Btn' })) }
     $prefix = [string]$script:Settings.LabelPrefix
+    $panel = $h.Host
+    $panel.Children.Clear()
     # Read-only text boxes, so the text can be selected and copied.
     $new = {
-        param($Text, $Size, $Weight, $Margin)
+        param([string]$Text)
         $tb = New-Object Windows.Controls.TextBox
         $tb.Text = $Text; $tb.IsReadOnly = $true; $tb.TextWrapping = 'Wrap'; $tb.BorderThickness = 0
         $tb.Background = [Windows.Media.Brushes]::Transparent; $tb.Foreground = $ink; $tb.Padding = '0'
-        $tb.FontSize = $Size; $tb.FontWeight = $Weight; $tb.Margin = $Margin
-        [void]$body.Children.Add($tb)
+        return $tb
     }
-    & $new $topic 17 'SemiBold' '0,0,0,10'
-    foreach ($p in $script:HelpTopics[$topic]) {
-        $text = $p -replace '\bhome\.', "$prefix."
-        if ($text.StartsWith('## ')) { & $new $text.Substring(3) 13 'SemiBold' '0,6,0,4' }
-        elseif ($text.StartsWith('- ')) { & $new ([string][char]0x2022 + '  ' + $text.Substring(2)) 13 'Normal' '10,0,0,6' }
-        else { & $new $text 13 'Normal' '0,0,0,10' }
+    $title = & $new $Page
+    $title.FontSize = 22; $title.FontWeight = 'SemiBold'; $title.Margin = '0,0,0,4'
+    [void]$panel.Children.Add($title)
+    foreach ($line in $h.Pages[$Page]) {
+        if (-not $line.Trim()) { continue }
+        $line = $line -replace '\bhome\.', "$prefix."
+        if ($line -match '^## (.+)$') {
+            $tb = & $new $Matches[1]
+            $tb.FontWeight = 'SemiBold'; $tb.FontSize = 16; $tb.Foreground = $accent; $tb.Margin = '0,16,0,6'
+            [void]$panel.Children.Add($tb); continue
+        }
+        $mark = ''
+        if ($line -match '^(\d+)\. (.+)$') { $mark = "$($Matches[1])."; $line = $Matches[2] }
+        elseif ($line -match '^- (.+)$') { $mark = [string][char]0x2022; $line = $Matches[1] }
+        $tb = & $new $line
+        if ($mark) {
+            $row = New-Object Windows.Controls.DockPanel
+            $row.Margin = '6,2,0,4'
+            $m = New-Object Windows.Controls.TextBlock
+            $m.Text = $mark; $m.Width = 26; $m.Foreground = $accent; $m.FontWeight = 'SemiBold'
+            [Windows.Controls.DockPanel]::SetDock($m, 'Left')
+            [void]$row.Children.Add($m); [void]$row.Children.Add($tb)
+            [void]$panel.Children.Add($row); continue
+        }
+        $tb.Margin = '0,0,0,6'
+        [void]$panel.Children.Add($tb)
     }
     $h.Scroll.ScrollToTop()
 }
 
 function Show-Help([string]$Topic) {
+    <# -Topic opens a page, such as More. The window stays open beside the main one. #>
     if ($script:HelpForm) {
         $script:HelpForm.Window.Activate() | Out-Null
-        if ($Topic) { $script:HelpForm.List.SelectedItem = $Topic }
+        if ($Topic) { Show-HelpTopic $Topic }
         return
     }
     $w = New-XamlObject $helpXaml
     $w.Owner = $window
     if ($window.Icon) { $w.Icon = $window.Icon }
-    $h = @{ Window = $w; List = $w.FindName('LstHelp'); Body = $w.FindName('HelpBody'); Scroll = $w.FindName('HelpScroll') }
-    foreach ($t in $script:HelpTopics.Keys) { [void]$h.List.Items.Add($t) }
+    $wa = [Windows.SystemParameters]::WorkArea
+    $w.Width = [math]::Min(1100, $wa.Width * 0.95); $w.Height = [math]::Min(880, $wa.Height * 0.95)
+    $pages = [ordered]@{}
+    $name = ''
+    foreach ($line in ($script:HelpText -split "`r?`n")) {
+        if ($line -match '^=== (.+)$') { $name = $Matches[1]; $pages[$name] = New-Object System.Collections.Generic.List[string]; continue }
+        if ($name) { $pages[$name].Add($line) }
+    }
+    $h = @{ Window = $w; Pages = $pages; Host = $w.FindName('HelpHost'); Scroll = $w.FindName('HelpScroll'); Buttons = [ordered]@{} }
+    $tabs = $w.FindName('HelpTabs')
+    foreach ($p in $pages.Keys) {
+        $b = New-Object Windows.Controls.Button
+        $b.Content = $p; $b.Margin = '0,0,8,8'; $b.MinWidth = 90; $b.CommandParameter = $p   # not Tag: Btn shows Tag as an icon
+        $b.Add_Click({ Show-HelpTopic ([string]$this.CommandParameter) })
+        $h.Buttons[$p] = $b
+        [void]$tabs.Children.Add($b)
+    }
     $readme = $w.FindName('BtnHelpReadme')
     $readme.Content = ($script:RepoUrl -replace '^https://', '') + '#readme'
     $readme.Add_Click({ try { Start-Process -FilePath ($script:RepoUrl + '#readme') } catch { Set-Status "Couldn't open $script:RepoUrl" } })
     $script:HelpForm = $h
-    $h.List.Add_SelectionChanged({ Show-HelpTopic })
     $w.FindName('BtnHelpClose').Add_Click({ if ($script:HelpForm) { $script:HelpForm.Window.Close() } })
     $w.Add_Closed({ $script:HelpForm = $null })
-    $h.List.SelectedItem = if ($Topic -and $script:HelpTopics.Contains($Topic)) { $Topic } else { @($script:HelpTopics.Keys)[0] }
+    Show-HelpTopic $(if ($Topic -and $pages.Contains($Topic)) { $Topic } else { @($pages.Keys)[0] })
     $w.Show()
 }
 

@@ -471,18 +471,15 @@ function Show-Settings {
 # Only the newest few versions; older ones are in the full CHANGELOG on GitHub
 # (the "Older versions" link under the list).
 $script:WhatsNew = [ordered]@{
+    '1.27' = @(
+        'Help has a new look, like Download Queue Board''s: buttons along the top for each page (Getting started, Containers, Groups, Other machines, Configure, Check and Disk, Tools and More), a big title for the page, headings in the app''s colour, and lists with bullets and numbers. The wording is the same, just grouped into pages.'
+    )
     '1.26' = @(
         'Easier-to-see scrollbars in the light look: the scrollbar handle is now a darker shade, so it stands out from the window behind it. The dark look is unchanged.'
     )
     '1.25' = @(
         'Check warns when Docker keeps container logs with no size limit (so they can fill the disk), with the steps to set one in Docker Desktop. The app only reads Docker''s settings.',
         'Compare with sheet... in the Check window lists the differences between the compose file and a spreadsheet (.xlsx) of your containers: missing services, extra rows, and a different image, ports or container name.'
-    )
-    '1.24' = @(
-        'The small dots between bits of text (for example "Project ... · 12 services") show properly again instead of odd letters.'
-    )
-    '1.23' = @(
-        'If something goes wrong in the background (a file it can''t read, the clipboard busy), the Activity log now says so instead of staying quiet.'
     )
 }
 
