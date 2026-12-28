@@ -59,7 +59,7 @@ The screenshot uses the demo project in [`docs/demo/`](docs/demo/docker-compose.
 
 ## 📦 Installation
 
-1. Download `Docker-Container-Manager-v1.26.zip` from the [latest release](../../releases/latest) and unzip it wherever you like to keep it.
+1. Download `Docker-Container-Manager-v1.27.zip` from the [latest release](../../releases/latest) and unzip it wherever you like to keep it.
 2. Double-click **Docker Container Manager.cmd** in the unzipped folder. It makes a **Docker Container Manager** shortcut there and in the Start menu, and starts the app. From then on, use the shortcut, the Start menu or a pinned taskbar button.
 
 Nothing is installed and no Windows settings are changed. The shortcut runs the script with PowerShell's execution policy bypassed for that run only. If the app doesn't open, run `"Docker Container Manager.cmd" debug` from a command prompt to start it in that window and see any errors.
